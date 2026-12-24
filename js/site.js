@@ -6,6 +6,15 @@
   addEventListener("scroll",top,{passive:true});
   if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
+  /* цены выпрыгивают по очереди, когда карточка показалась на экране */
+  var seen=new IntersectionObserver(function(list){
+    list.filter(function(e){return e.isIntersecting}).forEach(function(e,i){
+      seen.unobserve(e.target);
+      setTimeout(function(){e.target.classList.remove("hide")},120+i*110);
+    });
+  },{threshold:.3});
+  document.querySelectorAll(".item").forEach(function(c){c.classList.add("hide");seen.observe(c)});
+
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
   function fall(){hero.classList.remove("wait")}
   hero.classList.add("wait");

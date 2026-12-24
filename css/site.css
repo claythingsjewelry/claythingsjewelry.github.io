@@ -11,10 +11,12 @@
 @font-face{font-family:"Rubik";font-weight:400 500;font-display:swap;src:url(/fonts/rubik-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{color-scheme:light;
---paper:#fffaf2;--white:#fffdfa;--ink:#211a18;--soft:#655b56;--line:#d9d0c5;
---berry:#ff9fc0;--sun:#ffce45;--leaf:#c4e36f;--peach:#ff9d6e;--skin:#4a0f1c;
+--paper:#fff;--ink:#10231a;--soft:#5a6a61;--line:#10231a24;
+/* сочные акценты: только цена, розовый блок и главная кнопка */
+--berry:#ff6fae;--sun:#ffd21f;--leaf:#b9ee4b;--peach:#ff9348;
+--spring:cubic-bezier(.3,1.9,.5,1);
 --r:48px;
---night:#10231a;--cream:#f4ece1;--dim:#a9b8ab;--wine:#861f1b;
+--night:#10231a;--cream:#f4ece1;--dim:#a9b8ab;
 --serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
 :lang(ru){--serif:"Literata",Georgia,serif}
 :lang(he){--serif:"Frank Ruhl Libre",Georgia,serif;--sans:"Rubik","Inter",system-ui,sans-serif}
@@ -74,45 +76,49 @@ background:radial-gradient(ellipse 65% 60% at 50% 45%,#0000,#06100bcc),url(/img/
 .hero h1{font-size:clamp(30px,3.6vw,52px)}
 
 /* коллекция: ровная сетка, вся карточка открывает WhatsApp */
-.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:clamp(32px,4.5vw,56px)}
-.head p{color:var(--soft);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,28px);max-width:1080px;margin-inline:auto}
-.item{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:var(--c);color:var(--skin);padding-bottom:20px;border-radius:32px;overflow:hidden;transition:transform .2s}
-.item:active{transform:scale(.97)}
-/* цвета карточек по кругу */
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:clamp(36px,5vw,64px)}
+.head p{color:var(--soft);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.5vw,60px) clamp(16px,2.6vw,34px);max-width:1080px;margin-inline:auto}
+.item{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ph{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:36px;background:#eef0ec;transition:transform .45s var(--spring)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.item:hover .ph img{transform:scale(1.04)}
+.item:active .ph{transform:scale(.94);transition-duration:.12s}
+.badge{position:absolute;z-index:1;inset-block-start:14px;inset-inline-start:14px;background:var(--paper);border-radius:99px;padding:4px 12px;font-size:12.5px}
+.item h3{font-size:21px;line-height:1.3;margin:18px 0 10px}
+/* цена: цветная таблетка, выпрыгивает, когда карточка появилась (класс hide ставит js/site.js) */
+.price{background:var(--c);border-radius:99px;padding:6px 20px;font-size:19px;font-weight:600;line-height:1.5;transition:transform .5s var(--spring)}
+.price.ask{font-size:15px;font-weight:500;padding:8px 18px}
+.hide .price{transform:scale(0)}
+.item:hover .price{transform:scale(1.08)}
+.item:active .price{transform:scale(1.18);transition-duration:.12s}
 .item:nth-child(4n+1){--c:var(--berry)}
 .item:nth-child(4n+2){--c:var(--leaf)}
 .item:nth-child(4n+3){--c:var(--sun)}
 .item:nth-child(4n){--c:var(--peach)}
-.ph{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#e8e1d8}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
-.item:hover .ph img{transform:scale(1.04)}
-.badge{position:absolute;z-index:1;inset-block-start:14px;inset-inline-start:14px;background:var(--paper);border-radius:99px;padding:4px 12px;font-size:12.5px}
-.item h3{font-size:19px;line-height:1.3;margin-top:14px}
-.price{font-size:15px;margin-top:2px}
 .sold .ph img{filter:grayscale(.6);opacity:.75}
 
 /* о мастерской */
-#about{background:var(--berry);color:var(--skin)}
+#about{background:var(--berry)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center;max-width:1208px}
-.split figure{aspect-ratio:1;overflow:hidden;border-radius:40px}
+.split figure{aspect-ratio:1;overflow:hidden;border-radius:48px}
 .split figure img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
 .split h2{margin-bottom:18px}
-.split p{max-width:30em;font-size:17px}
+.split p{max-width:28em;font-size:18px}
 
-/* заказ */
-#order{background:var(--sun);color:var(--skin)}
-.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,96px);align-items:start}
-.terms{list-style:none;padding:0;margin:22px 0 14px;font-size:15px}
-.msgr{display:grid;gap:10px}
-.msgr a{display:flex;align-items:center;gap:18px;padding:18px 26px;background:var(--paper);border-radius:99px;text-decoration:none;font-family:var(--serif);font-size:22px;transition:padding .25s,color .25s}
-.msgr a::after{content:"\2197";margin-inline-start:auto;font-family:var(--sans);font-size:18px}
-[dir=rtl] .msgr a::after{content:"\2196"}
-.msgr a:hover{color:var(--wine);padding-inline:34px 26px}
-.msgr .ico{width:26px;height:26px}
+/* заказ: одна главная кнопка и две тихие */
+#order{background:var(--paper)}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,96px);align-items:center;max-width:1208px}
+.terms{list-style:none;padding:0;margin:20px 0 12px;font-size:16px;color:var(--soft)}
+.msgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.msgr a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;font-size:17px;font-weight:500;-webkit-tap-highlight-color:transparent;transition:transform .4s var(--spring)}
+.msgr a:first-child{grid-column:1/-1;min-height:84px;background:var(--sun);box-shadow:none;font-size:24px;font-weight:600}
+.msgr a:hover{transform:scale(1.03)}
+.msgr a:active{transform:scale(.94);transition-duration:.12s}
+.msgr a:first-child .ico{width:32px;height:32px}
 
 footer{background:var(--night);color:var(--dim);padding:28px 0;font-size:13.5px;text-align:center}
-.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:20;background:var(--white);color:var(--ink);padding:12px 20px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:20;background:var(--paper);color:var(--ink);padding:12px 20px}
 .skip:focus{top:0}
 .nf{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px}
 
@@ -120,8 +126,8 @@ footer{background:var(--night);color:var(--dim);padding:28px 0;font-size:13.5px;
 @media(max-width:760px){
 :root{--r:36px}
 html{scroll-padding-top:58px}
-section{padding-block:52px calc(52px + var(--r))}
-h2{font-size:clamp(27px,7.8vw,34px)}
+section{padding-block:60px calc(60px + var(--r))}
+h2{font-size:clamp(29px,8.4vw,38px)}
 .bar{height:60px;gap:10px}
 .logo{font-size:22px}
 .right{gap:8px}
@@ -138,17 +144,19 @@ h2{font-size:clamp(27px,7.8vw,34px)}
 .label{margin-top:10px;font-size:13px;line-height:1.4;white-space:nowrap}
 .intro{margin:0;padding:4px 20px 12px;gap:4px}
 .hero h1{font-size:clamp(28px,8.6vw,40px)}
-.head{margin-bottom:28px;gap:8px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.item h3{font-size:17px;margin-top:12px}
+.head{margin-bottom:32px;gap:8px}
+.head p{font-size:15px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+.item h3{font-size:17px;margin:13px 0 8px}
+.price{font-size:18px;padding:4px 17px}
+.price.ask{font-size:14px;padding:6px 14px}
 #about{padding-top:20px}
-.item{border-radius:26px}
+.ph{border-radius:28px}
 .badge{inset-block-start:9px;inset-inline-start:9px;font-size:12px;padding:3px 10px}
 .split,.order-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 .split figure{border-radius:28px}
 .split h2{margin-bottom:12px}
-.split p{font-size:16px}
-.msgr a{min-height:66px}
+.split p{font-size:17px}
 footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
 @media(max-width:560px){.write{width:44px;padding:0}.write span{display:none}}
@@ -159,7 +167,7 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .hanger{position:static;--size:min(20vw,36svh)}
 .h-klubnika{--len:24svh}.h-yabloko{--len:32svh}.h-pomidor{--len:20svh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger{animation:none}.ph img,header{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger{animation:none}.ph,.ph img,.price,.msgr a,header{transition:none}}
 
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
 .pos-40-50{object-position:40% 50%}
