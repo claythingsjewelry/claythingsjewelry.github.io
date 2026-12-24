@@ -1,3 +1,2 @@
-Newsreader, Literata, Poppins, Inter, Frank Ruhl Libre and Rubik are used under
-the SIL Open Font License 1.1 (https://openfontlicense.org). Files come from Google
-Fonts; some are reduced to the characters this site needs.
+Rubik is used under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Files come from Google Fonts.

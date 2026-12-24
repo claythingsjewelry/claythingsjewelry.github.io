@@ -14,8 +14,31 @@
 
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+    return{el:el,img:el.querySelector("img"),a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
   });
+  /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана или карточки */
+  var COLORS=["#ff2e7e","#ffd23f","#19a85b","#ff4b33","#fff6e3","#7fd4ff"];
+  function confetti(box,x,y,n){
+    for(var i=0;i<n;i++){
+      var d=document.createElement("i"),a=Math.PI*2*(i+Math.random())/n,r=60+Math.random()*90,s=7+Math.random()*9;
+      d.className="bit";
+      d.style.left=x+"px";d.style.top=y+"px";d.style.width=s+"px";d.style.height=s*(i%3?1:1.7)+"px";
+      d.style.background=COLORS[i%COLORS.length];d.style.borderRadius=i%3?"50%":"60% 60% 50% 50%";
+      box.appendChild(d);
+      d.animate([{transform:"translate(-50%,-50%) scale(0)"},
+        {transform:"translate("+Math.cos(a)*r+"px,"+(Math.sin(a)*r-30)+"px) scale(1) rotate("+a*90+"deg)",offset:.45,easing:"ease-in"},
+        {transform:"translate("+Math.cos(a)*r*1.25+"px,"+(Math.sin(a)*r+130)+"px) scale(.4) rotate("+a*260+"deg)",opacity:0}],
+        {duration:900+Math.random()*400,easing:"cubic-bezier(.1,.8,.3,1)"}).onfinish=function(){this.effect.target.remove()};
+    }
+  }
+  function squash(img){
+    img.animate([{transform:"scale(1)"},{transform:"scale(1.14,.86)"},{transform:"scale(.92,1.1)"},{transform:"scale(1.05,.96)"},{transform:"scale(1)"}],{duration:520,easing:"ease-out"});
+  }
+  function burst(p,n){
+    var h=hero.getBoundingClientRect(),r=p.img.getBoundingClientRect();
+    confetti(hero,r.left-h.left+r.width/2,r.top-h.top+r.height/2,n);
+  }
+
   function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
 
   function frame(now){
@@ -50,23 +73,33 @@
 
   items.forEach(function(p){
     var el=p.el;
+    /* кулон долетел: пружинит и рассыпает конфетти */
+    el.addEventListener("animationend",function(e){if(e.target===el){squash(p.img);burst(p,10)}});
     function angle(e){
       var r=hero.getBoundingClientRect(),x=el.offsetLeft+el.offsetWidth/2;
       return Math.atan2(x-(e.clientX-r.left),Math.max(60,e.clientY-r.top))*180/Math.PI;
     }
     el.addEventListener("pointerdown",function(e){
       if(e.button)return;
-      p.drag=true;p.moved=false;p.x=e.clientX;p.from=p.a-angle(e);p.v=0;
+      p.drag=true;p.moved=false;p.x=e.clientX;p.from=p.a-angle(e);p.v=0;squash(p.img);
     });
     addEventListener("pointermove",function(e){
       if(!p.drag)return;
       if(Math.abs(e.clientX-p.x)>6)p.moved=true;
       if(p.moved){var a=limit(p.from+angle(e));p.v=(a-p.a)*12;p.a=a}
     });
-    function drop(){p.drag=false}
+    function drop(){if(p.drag&&p.moved)burst(p,16);p.drag=false}
     addEventListener("pointerup",drop);
     addEventListener("pointercancel",drop);
     /* потянули кулон, а не нажали: WhatsApp не открываем */
     el.addEventListener("click",function(e){if(p.moved){e.preventDefault();p.moved=false}});
+  });
+
+  /* карточки: конфетти из-под пальца */
+  document.querySelectorAll(".item").forEach(function(c){
+    c.addEventListener("click",function(e){
+      var r=c.getBoundingClientRect();
+      confetti(c,e.detail?e.clientX-r.left:r.width/2,e.detail?e.clientY-r.top:r.height/2,14);
+    });
   });
 })();
