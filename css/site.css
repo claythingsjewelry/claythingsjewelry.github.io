@@ -52,6 +52,7 @@ background:radial-gradient(ellipse 65% 60% at 50% 45%,#0000,#06100bcc),url(/img/
 .hanger{--len:30svh;--size:min(230px,27vw,27svh);display:flex;flex-direction:column;align-items:center;width:var(--size);text-decoration:none;transform-origin:50% 0;will-change:transform;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:drop 1.3s cubic-bezier(.25,1.25,.45,1) both}
 .hanger:nth-child(2){animation-delay:.18s}
 .hanger:nth-child(3){animation-delay:.36s}
+.wait .hanger{animation-play-state:paused}
 @keyframes drop{from{translate:0 -110%}to{translate:0 0}}
 .cord{width:56%;height:var(--len);overflow:visible;flex:none;-webkit-mask-image:linear-gradient(#0000 40px,#000 120px);mask-image:linear-gradient(#0000 40px,#000 120px)}
 .cord path{fill:none;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}

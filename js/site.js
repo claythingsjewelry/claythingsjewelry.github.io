@@ -6,6 +6,12 @@
   addEventListener("scroll",top,{passive:true});
   if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
+  /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
+  function fall(){hero.classList.remove("wait")}
+  hero.classList.add("wait");
+  setTimeout(fall,3000);
+  Promise.all([].map.call(hero.querySelectorAll(".pendant img"),function(i){return i.decode().catch(function(){})})).then(fall);
+
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
     return{el:el,a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
