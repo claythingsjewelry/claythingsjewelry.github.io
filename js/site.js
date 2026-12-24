@@ -1,9 +1,27 @@
 /* Первый экран: прозрачная шапка и кулоны, которые качаются на шнурках. */
 (function(){
   var header=document.querySelector("header"),hero=document.querySelector(".hero");
-  function top(){header.classList.toggle("over",scrollY<40)}
+  var bar=document.querySelector("meta[name=theme-color]"),over;
+  function top(){
+    if(over===(over=scrollY<40))return;
+    header.classList.toggle("over",over);
+    if(bar)bar.content=over?"#9bdaff":"#ffffff";
+  }
   top();
   addEventListener("scroll",top,{passive:true});
+  /* сменили язык: остаёмся на том же месте страницы */
+  var parts=[].slice.call(document.querySelectorAll("section"));
+  try{
+    var at=JSON.parse(sessionStorage.getItem("ct-at"));sessionStorage.removeItem("ct-at");
+    if(at&&parts[at[0]]&&!location.hash)scrollTo({top:parts[at[0]].offsetTop+at[1]*parts[at[0]].offsetHeight,behavior:"instant"});
+  }catch(x){}
+  document.addEventListener("click",function(e){
+    if(!e.target.closest("a[hreflang]"))return;
+    for(var i=parts.length-1;i>=0;i--)if(scrollY>=parts[i].offsetTop-120){
+      try{sessionStorage.setItem("ct-at",JSON.stringify([i,(scrollY-parts[i].offsetTop)/parts[i].offsetHeight]))}catch(x){}
+      break;
+    }
+  });
   /* без этого iPhone не показывает отклик кнопок на нажатие */
   document.addEventListener("touchstart",function(){},{passive:true});
   if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
