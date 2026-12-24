@@ -1,7 +1,7 @@
 /* Первый экран: прозрачная шапка и кулоны, которые качаются на шнурках. */
 (function(){
   var header=document.querySelector("header"),hero=document.querySelector(".hero");
-  var bar=document.querySelector("meta[name=theme-color]"),over;
+  var bar=document.querySelector("meta[name=theme-color]"),over=true;
   function top(){
     if(over===(over=scrollY<40))return;
     header.classList.toggle("over",over);
@@ -24,7 +24,8 @@
   });
   /* без этого iPhone не показывает отклик кнопок на нажатие */
   document.addEventListener("touchstart",function(){},{passive:true});
-  if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  if(!hero)return;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
   /* цены выпрыгивают по очереди, когда карточка показалась на экране */
   var seen=new IntersectionObserver(function(list){
@@ -37,15 +38,16 @@
 
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
   function fall(){hero.classList.remove("wait")}
-  hero.classList.add("wait");
   setTimeout(fall,3000);
   Promise.all([].map.call(hero.querySelectorAll(".pendant img"),function(i){return i.decode().catch(function(){})})).then(fall);
 
   /* на иврите кулоны стоят зеркально, и первый взмах тоже зеркальный */
   var side=document.documentElement.dir==="rtl"?-1:1;
+  /* на узком экране кулоны висят тесно: качаются мягче и в одну сторону, чтобы не закрывать подписи */
+  var narrow=innerWidth<=760;
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,a:[14,-16,12][i%3]*side,v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+    return{el:el,a:(narrow?[7,6,8]:[14,-16,12])[i%3]*side,v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
   });
   function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
 
@@ -55,8 +57,8 @@
     items.forEach(function(p){
       if(!p.drag){
         /* длинный шнурок качается медленнее; лёгкий сквозняк не даёт замереть */
-        var rest=tilt+Math.sin(now/1700+p.phase)*1.4;
-        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.7)*dt;
+        var rest=tilt+Math.sin(now/1700+p.phase)*1.1;
+        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.85)*dt;
         p.a=limit(p.a+p.v*dt);
       }
       p.el.style.transform="rotate("+p.a.toFixed(2)+"deg)";
@@ -72,7 +74,7 @@
 
   addEventListener("scroll",function(){
     var d=Math.max(-40,Math.min(40,scrollY-lastY));lastY=scrollY;
-    items.forEach(function(p,i){p.v+=d*(i%2?-.35:.35)});
+    items.forEach(function(p,i){p.v+=d*(narrow?.16:i%2?-.35:.35)});
   },{passive:true});
 
   addEventListener("deviceorientation",function(e){

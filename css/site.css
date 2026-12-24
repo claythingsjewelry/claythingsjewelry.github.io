@@ -22,7 +22,6 @@
 :lang(ru){--serif:"Literata",Georgia,serif}
 :lang(he){--serif:"Frank Ruhl Libre",Georgia,serif;--sans:"Rubik","Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-@view-transition{navigation:auto}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
 body{margin:0;background:var(--top);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{background:var(--paper)}
@@ -49,8 +48,8 @@ section,footer{position:relative;margin-top:calc(-1*var(--r));border-radius:var(
 .btn:active{transform:scale(.94);transition-duration:.12s}
 
 /* шапка: на первом экране прозрачная (класс over ставит js/site.js) */
-header{position:sticky;top:0;z-index:5;background:#ffffffe0;-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 1px 0 var(--line);transition:background .3s,box-shadow .3s}
-header.over{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header{position:sticky;top:0;z-index:5;background:var(--paper);box-shadow:0 1px 0 var(--line);transition:background .3s,box-shadow .3s}
+header.over{background:transparent;box-shadow:none}
 .bar{display:flex;align-items:center;gap:24px;height:72px}
 .logo{font-family:"Logo","Newsreader",Georgia,serif;font-size:1.6875rem;font-weight:500;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .right{display:flex;align-items:center;gap:24px;margin-inline-start:auto}
@@ -72,8 +71,10 @@ header:not(.over) .langs a::before,header:not(.over) .write{background:var(--top
 .hanger:nth-child(2){animation-delay:.18s}
 .hanger:nth-child(3){animation-delay:.36s}
 .hanger:active{cursor:grabbing}
-.wait .hanger{animation-play-state:paused}
+/* wait: ждём картинки; если скрипт не загрузился, кулоны через 5 секунд упадут сами */
+.wait .hanger{animation:wait 1.3s 5s cubic-bezier(.25,1.25,.45,1) both}
 @keyframes drop{from{translate:0 -110%}to{translate:0 0}}
+@keyframes wait{from{translate:0 -110%}to{translate:0 0}}
 .cord{--from:56px;width:56%;height:var(--len);overflow:visible;flex:none;-webkit-mask-image:linear-gradient(#0000 var(--from),#000 calc(var(--from) + 40px));mask-image:linear-gradient(#0000 var(--from),#000 calc(var(--from) + 40px))}
 .cord path{fill:none;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .pendant{position:relative;width:100%;margin-top:-8px;transform-origin:50% 0;transition:transform .4s var(--spring)}
@@ -85,7 +86,7 @@ header:not(.over) .langs a::before,header:not(.over) .write{background:var(--top
 .label span{background:var(--paper);border-radius:99px;padding:3px 14px;font-weight:600}
 .h-klubnika{--len:calc(var(--low) - var(--s)*.33)}.h-klubnika .cord{stroke:#d92a63}
 .h-yabloko{--len:var(--low)}.h-yabloko .cord{stroke:#8a5540}
-.h-pomidor{--len:calc(var(--low) - var(--s)*.55)}.h-pomidor .cord{stroke:#fff6df}
+.h-pomidor{--len:max(96px,var(--low) - var(--s)*.55)}.h-pomidor .cord{stroke:#fff6df}
 .intro{padding:40px 24px 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
 .hero h1{font-size:clamp(2.375rem,4.7vw,3.625rem)}
 
@@ -99,6 +100,7 @@ header:not(.over) .langs a::before,header:not(.over) .write{background:var(--top
 .item:focus-visible{outline:none}
 .item:focus-visible .ph{outline:3px solid var(--ink);outline-offset:4px}
 .item:active .ph{transform:scale(.94);transition-duration:.12s}
+.badge,.price{white-space:nowrap}
 .badge{position:absolute;z-index:1;inset-block-start:14px;inset-inline-start:14px;background:var(--paper);border-radius:99px;padding:0 12px;font-size:0.8125rem;font-weight:500;line-height:1.75rem}
 .item h3{font-size:1.3125rem;line-height:1.3;margin:18px 0 10px}
 /* цена: цветная таблетка, выпрыгивает, когда карточка появилась (класс hide ставит js/site.js) */
@@ -111,6 +113,7 @@ header:not(.over) .langs a::before,header:not(.over) .write{background:var(--top
 .item:nth-child(4n+3){--c:var(--sun)}
 .item:nth-child(4n){--c:var(--peach)}
 .sold .ph img{filter:grayscale(.6);opacity:.75}
+.sold .price{background:#43091f12;color:var(--soft)}
 
 /* о мастерской */
 #about{background:var(--berry)}
@@ -124,8 +127,8 @@ header:not(.over) .langs a::before,header:not(.over) .write{background:var(--top
 #order{background:var(--paper)}
 .order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,96px);align-items:center}
 .terms{list-style:none;padding:0;margin:20px 0 0;font-size:1rem;color:var(--soft)}
-.msgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.msgr .btn{min-height:60px;padding:0 14px;font-size:1.0625rem;box-shadow:inset 0 0 0 1.5px var(--line)}
+.msgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,40%)),1fr));gap:12px}
+.msgr .btn{min-height:60px;padding:8px 14px;white-space:normal;text-align:center;font-size:1.0625rem;box-shadow:inset 0 0 0 1.5px var(--line)}
 .msgr .main{grid-column:1/-1;min-height:84px;background:var(--sun);box-shadow:none;font-size:1.5rem;font-weight:600}
 .msgr .main .ico{width:32px;height:32px}
 .msgr .gift{grid-column:1/-1;background:#ffe1ee;box-shadow:none}
@@ -156,13 +159,13 @@ footer .logo{display:block;margin-bottom:6px}
 :root{--r:36px}
 html{scroll-padding-top:58px}
 section{padding-block:60px calc(60px + var(--r))}
-h2{font-size:clamp(1.8125rem,8.4vw,2.375rem)}
+h2{font-size:min(clamp(1.8125rem,8.4vw,2.375rem),9.4vw)}
 .bar{height:60px;gap:10px}
-.logo{font-size:1.375rem}
+.logo{font-size:min(1.375rem,6.2vw)}
 .right{gap:8px}
-.langs a{padding:12px 10px}
+.langs a{padding:12px 10px;font-size:min(.8125rem,3.6vw)}
 .hero{margin-top:-60px;background-size:1000px auto}
-.label{margin-top:8px;font-size:0.8125rem;gap:5px}
+.label{margin-top:8px;font-size:min(.8125rem,3.9vw);gap:5px}
 .label span{padding:2px 11px}
 .intro{padding:24px 16px 24px;gap:20px}
 .hero h1{font-size:clamp(1.75rem,8.6vw,2.5rem)}
@@ -184,7 +187,7 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
 .langs a{padding:12px 7px}
-.label{font-size:0.75rem}
+.label{font-size:min(.75rem,3.9vw)}
 .intro{padding-block:16px 20px;gap:16px}
 .msgr .btn{font-size:0.9375rem;gap:8px}
 }
@@ -192,19 +195,24 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 /* телефон и узкое окно стоя: кулоны крупнее, на разной глубине */
 @media(max-width:760px) and (max-aspect-ratio:1/1){
 .rail{display:block;position:relative;width:100%;padding:0;flex-basis:390px}
-.hanger{--lab:3.4rem;--s:min(var(--h)*.38,47vw);position:absolute;top:0;inset-inline-start:calc(var(--x) - var(--size)/2)}
-.h-klubnika{--x:22.5%;--len:max(106px,var(--h)*.4 - 72px);--size:min(41vw,var(--h)*.33);z-index:2}
+.hanger{--lab:3.4rem;--s:min(var(--h)*.37,45vw);position:absolute;top:0;inset-inline-start:calc(var(--x) - var(--size)/2)}
+.h-klubnika{--x:22%;--len:max(106px,var(--h)*.4 - 72px);--size:min(41vw,var(--h)*.33);z-index:2}
 .h-pomidor{--x:81%;--len:calc(var(--h)*.12 + 28px);--size:min(36vw,(var(--low) - var(--len) - var(--lab) - 2px)/.965);z-index:2}
-.h-yabloko{--x:61.5%;z-index:1}
+.h-yabloko{--x:63%;z-index:1}
 .cord{--from:50px;width:34%}
 .cord path{stroke-width:4}
 }
 @media(max-width:380px) and (max-aspect-ratio:1/1){.h-klubnika{--x:21%}.h-yabloko{--x:63.5%}.h-pomidor{--x:81.5%}}
 /* телефон боком */
 @media(max-height:480px) and (min-aspect-ratio:1/1){.hanger{--lab:3.9rem}.cord{--from:46px}.label{margin-top:10px}.intro{padding-top:24px}.hero h1{font-size:2rem}}
+/* в браузере включён очень крупный текст: всё в один столбец */
+@media(max-width:19em){.grid,.msgr{grid-template-columns:minmax(0,1fr)}.intro .btn{white-space:normal;padding-block:10px}.langs a{padding-inline:6px}}
+@media(min-width:761px) and (max-width:32em){.split,.order-grid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.write{width:44px;padding:0}.write span{display:none}}
+/* скрипты выключены */
+@media(scripting:none){header,header.over{position:absolute;inset-inline:0}.wait .hanger{animation-delay:0s}}
 /* режим высокой контрастности: формы видны по контуру */
 @media(forced-colors:active){.btn,.price,.badge,.label span{border:1px solid}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger{animation:none}.ph,.ph img,.price,.btn,.pendant,.langs a::before,header{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger,.wait .hanger{animation:none}.ph,.ph img,.price,.btn,.pendant,.langs a::before,header{transition:none}}
 
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
 .pos-40-50{object-position:40% 50%}
