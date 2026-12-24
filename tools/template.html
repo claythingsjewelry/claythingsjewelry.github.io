@@ -11,10 +11,10 @@
 {{alternates}}
 <script src="/js/lang.js?v={{v}}"></script>
 <link rel="stylesheet" href="/css/site.css?v={{v}}">
-<link rel="preload" as="image" type="image/webp" href="/img/05-tri-kulona.webp" imagesrcset="{{heroSet}}" imagesizes="{{heroSizes}}" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/img/lace.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#faf7f3">
+<meta name="theme-color" content="#10231a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clay Things">
 <meta property="og:locale" content="{{locale}}">
@@ -31,109 +31,60 @@
 <a class="skip" href="#collection">{{t.cta1}}</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Clay Things">
-      <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4.2 0-7.5-3-7.5-7.2 3.2 0 5.8 1.6 7.5 4.2 1.7-2.6 4.3-4.2 7.5-4.2 0 4.2-3.3 7.2-7.5 7.2z"/><path d="M12 17c-1.8-2.2-2.2-5-1-8.2L12 6l1 2.8c1.2 3.2.8 6-1 8.2z"/></svg></i>
-      Clay Things
-    </a>
-    <nav class="main">
-      <a href="#collection" data-t="nav1">Collection</a>
-      <a href="#about" data-t="nav2">My Studio</a>
-      <a href="#order" data-t="nav3">How to Order</a>
-    </nav>
+    <a class="logo" href="#top">Clay Things</a>
     <div class="right">
-      <nav class="langs" aria-label="{{t.lg}}">{{langsShort}}</nav>
-      <a class="pill line" aria-label="{{t.waFab}}" href="{{wa}}" target="_blank" rel="noopener noreferrer">
-        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.3 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 9.1c.2-.4.4-.4.7-.4h.4l.8 1.8-.5.7c.4.8 1.1 1.5 2 2l.7-.6 1.8.8v.4c0 .3-.2.6-.5.8-1.2.6-3-.3-4.3-1.7S9.1 10.3 9.6 9.1z" fill="#fff"/></svg><span data-t="msg">Message me</span>
-      </a>
+      <nav class="langs" aria-label="{{t.lg}}">{{langs}}</nav>
+      <a class="write" aria-label="{{t.waFab}}" href="{{wa}}" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.1c.3-.5.6-.5.9-.5h.5l1 2.4-.6.9c.5 1 1.5 1.9 2.6 2.5l.9-.8 2.3 1v.6c0 .4-.3.8-.7 1-1.5.8-3.9-.3-5.6-2.1S8.1 9.6 8.8 8.1z" fill="currentColor" stroke="none"/></svg><span>{{t.msg}}</span></a>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div>
-      <span class="tag" data-t="tag">Small-batch studio · Hand-shaped by me</span>
-      <h1 data-t="h1">Softly sculpted clay jewelry, made in small batches.</h1>
-      <p data-t="lead">Every pendant is mixed, shaped and sanded by hand in my home studio — featherlight, bright and one of a kind.</p>
-      <div class="ctas">
-        <a class="pill sage" href="#collection" data-t="cta1">Explore the collection</a>
-        <a class="pill butter" href="#order" data-t="cta2">Ask for custom colors</a>
-      </div>
+  <div class="hero">
+    <div class="rail">{{hangers}}</div>
+    <div class="intro">
+      <h1>{{t.h1}}</h1>
+      <a class="more" href="#collection">{{t.cta1}}</a>
     </div>
-    <figure><img src="/img/05-tri-kulona.webp" srcset="{{heroSet}}" sizes="{{heroSizes}}" alt="{{t.alt0}}" width="1200" height="781" fetchpriority="high"></figure>
   </div>
-
-  <hr class="rule">
 
   <section id="collection">
     <div class="wrap">
       <div class="head">
-        <div>
-          <h2 data-t="colT">Current studio batch</h2>
-          <p data-t="colP">Ready to ship or remade in your favorite shade. Tap any piece to message me directly.</p>
-        </div>
-        <div class="filters" id="filters" role="group" aria-label="{{t.colT}}">{{filters}}</div>
+        <h2>{{t.colT}}</h2>
+        <p>{{t.colP}}</p>
       </div>
-      <div class="grid" id="grid">{{cards}}</div>
+      <div class="grid">{{cards}}</div>
     </div>
   </section>
 
-
-  <div class="wrap gift-wrap">
-    <div class="gift">
-      <div>
-        <span class="tag yel" data-t="gTag">Tu BiShvat gifts</span>
-        <h2 data-t="gT">A fruit pendant for Tu BiShvat</h2>
-        <p data-t="gP">Tomato, apple or strawberry — or a set of all three, gift-wrapped. Pendants from ₪99, set prices by arrangement. Leave a request and I'll get back to you.</p>
-      </div>
-      <a class="pill sage" href="{{waGift}}" target="_blank" rel="noopener noreferrer" data-t="gB">Request a gift set</a>
-    </div>
-  </div>
-
-  <section id="about" class="about">
+  <section id="about">
     <div class="wrap split">
-      <figure><img src="/img/01-klubnika-na-modeli.webp" srcset="{{aboutSet}}" sizes="{{heroSizes}}" alt="{{t.alt1}}" loading="lazy" decoding="async" width="1200" height="688"></figure>
+      <figure><img src="/img/01-klubnika-na-modeli.webp" srcset="{{aboutSet}}" sizes="{{aboutSizes}}" alt="{{t.alt1}}" loading="lazy" decoding="async" width="1200" height="688"></figure>
       <div>
-        <span class="tag yel" data-t="abTag">From my hands to yours</span>
-        <h2 data-t="abT">No factory molds — just clay, bright pigments and handwork.</h2>
-        <p data-t="abP">I make every piece in small series. I mix the shades by hand, so no two are ever exactly alike.</p>
-        <div class="feats">
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18C5 11 9 6 19 5c0 9-4 13-11 13"/><path d="M6 18l6-6"/></svg><b data-t="f1b">Featherlight</b><span data-t="f1s">Comfortable from morning to night.</span></div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 1.6 2.8-.1.9 2.6 2.2 1.7-.9 2.7.9 2.7-2.2 1.7-.9 2.6-2.8-.1L12 21l-2.3-1.6-2.8.1-.9-2.6-2.2-1.7.9-2.7-.9-2.7 2.2-1.7.9-2.6 2.8.1z"/><path d="M9 12l2 2 4-4"/></svg><b data-t="f2b">Safe findings</b><span data-t="f2s">Hypoallergenic steel and brass.</span></div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg><b data-t="f3b">Gift wrapping</b><span data-t="f3s">In a soft linen pouch.</span></div>
-        </div>
-        <p class="care" data-t="care">Care: keep away from water, perfume and drops, and store separately from other jewelry.</p>
+        <h2>{{t.abT}}</h2>
+        <p>{{t.abP}}</p>
       </div>
     </div>
   </section>
 
   <section id="order">
-    <div class="wrap">
-      <div class="orderbox">
-        <div>
-          <h2 data-t="orT">Order directly in a messenger — no complicated cart.</h2>
-          <p data-t="orP">Tell me which piece you liked or what color you'd love. I'll reply personally within a couple of hours.</p>
-          <ul class="terms"><li data-t="pay">Payment: cash, bank transfer or Bit</li><li data-t="dlv">Delivery or meet-up by arrangement</li></ul>
-        </div>
-        <div class="msgr">
-          <a class="pill sage" href="{{wa}}" target="_blank" rel="noopener noreferrer"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.3 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 9.1c.2-.4.4-.4.7-.4h.4l.8 1.8-.5.7c.4.8 1.1 1.5 2 2l.7-.6 1.8.8v.4c0 .3-.2.6-.5.8-1.2.6-3-.3-4.3-1.7S9.1 10.3 9.6 9.1z" fill="#fff"/></svg>WhatsApp</a>
-          <a class="pill white" href="{{ig}}" target="_blank" rel="noopener noreferrer"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg>Instagram</a>
-          <a class="pill white" href="{{fb}}" target="_blank" rel="noopener noreferrer"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.3 19.5v-5.6h1.9l.3-2.2h-2.2v-1.4c0-.6.2-1.1 1.1-1.1h1.2V7.3c-.2 0-.9-.1-1.7-.1-1.7 0-2.9 1-2.9 2.9v1.6H9.1v2.2H11v5.6z" fill="#fff"/></svg>Facebook</a>
-        </div>
+    <div class="wrap order-grid">
+      <div>
+        <h2>{{t.orT}}</h2>
+        <ul class="terms"><li>{{t.pay}}</li><li>{{t.dlv}}</li></ul>
+        <a class="more" href="{{waGift}}" target="_blank" rel="noopener noreferrer">{{t.gB}}</a>
+      </div>
+      <div class="msgr">
+        <a href="{{wa}}" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.1c.3-.5.6-.5.9-.5h.5l1 2.4-.6.9c.5 1 1.5 1.9 2.6 2.5l.9-.8 2.3 1v.6c0 .4-.3.8-.7 1-1.5.8-3.9-.3-5.6-2.1S8.1 9.6 8.8 8.1z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+        <a href="{{ig}}" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        <a href="{{fb}}" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12.6 21v-7.2h2.2l.4-2.5h-2.6V9.700c0-.8.3-1.3 1.400-1.3h1.3V6.2c-.3 0-1-.1-1.900-.1-2 0-3.3 1.2-3.3 3.3v1.900H7.900v2.5h2.2V21z" fill="currentColor" stroke="none"/></svg><span>Facebook</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<a class="fab" href="{{wa}}" target="_blank" rel="noopener noreferrer" aria-label="{{t.waFab}}"><svg class="wa big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.3 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 9.1c.2-.4.4-.4.7-.4h.4l.8 1.8-.5.7c.4.8 1.1 1.5 2 2l.7-.6 1.8.8v.4c0 .3-.2.6-.5.8-1.2.6-3-.3-4.3-1.7S9.1 10.3 9.6 9.1z" fill="#fff"/></svg></a>
-
-<footer>
-  <div class="wrap">
-    <span class="fl"><span><span class="brand">Clay Things</span> · <span data-t="foot">Personal jewelry studio · Israel</span></span>
-      <span class="soc"><a href="{{ig}}" target="_blank" rel="noopener noreferrer"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg2" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg2)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></svg>Instagram @clay_things_jewelry</a><a href="{{fb}}" target="_blank" rel="noopener noreferrer"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.3 19.5v-5.6h1.9l.3-2.2h-2.2v-1.4c0-.6.2-1.1 1.1-1.1h1.2V7.3c-.2 0-.9-.1-1.7-.1-1.7 0-2.9 1-2.9 2.9v1.6H9.1v2.2H11v5.6z" fill="#fff"/></svg>Facebook</a></span></span>
-    <nav aria-label="{{t.lg}}">{{langsLong}}</nav>
-  </div>
-</footer>
+<footer><p class="wrap">{{t.foot}}</p></footer>
 
 <script src="/js/site.js?v={{v}}"></script>
 </body>

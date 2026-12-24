@@ -11,28 +11,37 @@ const SHORT={en:"EN",ru:"RU",he:"HE"},LONG={en:"English",ru:"Русский",he:
 const LANGS=Object.keys(PATH);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const template=read(file("tools/template.html"),"utf8");
-const waIcon=template.match(/<svg class="wa"[^]*?<\/svg>/)[0];
 /* Версия в адресе css/js: после правки браузеры сразу берут новый файл. */
-const v=createHash("sha256").update(["css/site.css","js/lang.js","js/site.js"].map(f=>read(file(f),"utf8")).join("")).digest("hex").slice(0,8);
+const v=createHash("sha256").update(["css/site.css","js/lang.js","js/site.js","img/lace.webp"].map(f=>read(file(f),"latin1")).join("")).digest("hex").slice(0,8);
 
 const chat=msg=>LINKS.whatsapp?LINKS.whatsapp+(msg?"?text="+encodeURIComponent(msg):""):LINKS.instagram;
 const webpWidth=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[["VP8 ",26,0x3fff],["VP8X",24,0xffffff]])if(b.toString("latin1",12,16)===id)return id==="VP8 "?[b.readUInt16LE(at)&mask,b.readUInt16LE(at+2)&mask]:[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1];throw Error("webp: "+n)};
 const srcset=n=>`/img/${n}-480.webp 480w, /img/${n}-800.webp 800w, /img/${n}.webp ${webpWidth(n)[0]}w`;
-const heroSizes="(max-width:860px) 80vw, 560px",cardSizes="(max-width:560px) 80vw, (max-width:900px) 46vw, 380px";
+const aboutSizes="(max-width:760px) 100vw, 560px",cardSizes="(max-width:760px) 46vw, 340px";
 
+const order=(p,l)=>{const t=T[l];return esc(chat(p.stock===0?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${t.waQ}`))};
+
+/* Кулон на шнурке для первого экрана. */
+function hanger(p,l){
+  const [w,h]=webpWidth("cut-"+p.hang);
+  return `
+        <a class="hanger h-${p.hang}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer" draggable="false">
+          <svg class="cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C25 45 38 82 50 100C62 82 75 45 76 0"/></svg>
+          <span class="pendant"><img src="/img/cut-${p.hang}.webp" alt="" width="${w}" height="${h}" draggable="false"></span>
+          <span class="label"><b>${esc(p.n[l])}</b> <span>${esc(p.stock===0?T[l].sold:p.price||T[l].price)}</span></span>
+        </a>`;
+}
+
+/* Карточка: вся целиком открывает WhatsApp с готовым сообщением. */
 function card(p,l){
-  const t=T[l],sold=p.stock===0,name=esc(p.n[l]),[w,h]=webpWidth(p.img);
-  const msg=sold?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${t.waQ}`;
-  const href=esc(chat(msg)),pos=p.pos.replace(/%/g,"").replace(" ","-");
+  const t=T[l],sold=p.stock===0,[w,h]=webpWidth(p.img),pos=p.pos.replace(/%/g,"").replace(" ","-");
   const badge=sold?t.sold:p.stock?t.stock:"";
   return `
-        <article class="item${sold?" sold":""}" data-cat="${p.cat}">
-          <a class="ph" href="${href}" target="_blank" rel="noopener noreferrer">${badge?`<span class="badge">${esc(badge)}</span>`:""}<img class="pos-${pos}" src="/img/${p.img}.webp" srcset="${srcset(p.img)}" sizes="${cardSizes}" alt="${name}" width="${w}" height="${h}" loading="lazy" decoding="async"></a>
-          <div class="top"><h3>${name}</h3>${p.price?`<span class="price">${esc(p.price)}</span>`:""}</div>
-          ${p.price?"":`<p class="ask">${esc(t.price)}</p>`}
-          <p class="spec">${esc(p.s[l])}</p>
-          <a class="order" href="${href}" target="_blank" rel="noopener noreferrer">${waIcon}${esc(sold?t.similar:t.order)}</a>
-        </article>`;
+        <a class="item${sold?" sold":""}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
+          <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}<img class="pos-${pos}" src="/img/${p.img}.webp" srcset="${srcset(p.img)}" sizes="${cardSizes}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span>
+          <h3>${esc(p.n[l])}</h3>
+          <span class="price${p.price?"":" ask"}">${esc(p.price||t.price)}</span>
+        </a>`;
 }
 
 function jsonld(l){
@@ -46,17 +55,16 @@ function jsonld(l){
 const langLinks=(l,names)=>LANGS.map(x=>`<a href="${PATH[x]}" hreflang="${x}" lang="${x}" aria-label="${LONG[x]}"${x===l?' aria-current="true"':""}>${names[x]}</a>`).join("");
 
 for(const l of LANGS){
-  const t=T[l],keys=["all",...new Set(P.map(p=>p.cat))];
+  const t=T[l];
   const vars={lang:l,dir:l==="he"?"rtl":"ltr",v,title:esc(t.title),desc:esc(t.desc),url:SITE+PATH[l],locale:LOCALE[l],
     alternates:[...LANGS.map(x=>[x,PATH[x]]),["x-default","/"]].map(([x,p])=>`<link rel="alternate" hreflang="${x}" href="${SITE}${p}">`).join("\n"),
-    jsonld:jsonld(l),heroSet:srcset("05-tri-kulona"),aboutSet:srcset("01-klubnika-na-modeli"),heroSizes,
-    langsShort:langLinks(l,SHORT),langsLong:langLinks(l,LONG),
+    jsonld:jsonld(l),aboutSet:srcset("01-klubnika-na-modeli"),aboutSizes,
+    langs:langLinks(l,SHORT),
     wa:esc(chat("")),waGift:esc(chat(t.gMsg)),ig:IG,fb:esc(LINKS.facebook),
-    filters:keys.map(k=>`<button type="button" data-c="${k}" aria-pressed="${k==="all"}">${esc(t[k])} (${k==="all"?P.length:P.filter(p=>p.cat===k).length})</button>`).join(""),
+    hangers:P.filter(p=>p.hang).map(p=>hanger(p,l)).join("")+"\n      ",
     cards:P.map(p=>card(p,l)).join("")+"\n      "};
   const need=(o,k)=>{if(o[k]===undefined)throw Error(`нет текста «${k}» (${l})`);return o[k]};
   const html=template
-    .replace(/ data-t="(\w+)"([^>]*)>[^<]*/g,(_,k,rest)=>`${rest}>${esc(need(t,k))}`)
     .replace(/\{\{t\.(\w+)\}\}/g,(_,k)=>esc(need(t,k)))
     .replace(/\{\{(\w+)\}\}/g,(_,k)=>need(vars,k));
   mkdirSync(file("."+PATH[l]),{recursive:true});

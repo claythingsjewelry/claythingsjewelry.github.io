@@ -1,13 +1,66 @@
-/* Фильтры коллекции. */
+/* Первый экран: прозрачная шапка и кулоны, которые качаются на шнурках. */
 (function(){
-  var box=document.getElementById("filters");
-  if(!box)return;
-  box.addEventListener("click",function(e){
-    var b=e.target.closest("[data-c]");
-    if(!b)return;
-    box.querySelectorAll("[data-c]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-    document.querySelectorAll("#grid .item").forEach(function(i){
-      i.hidden=b.dataset.c!=="all"&&i.dataset.cat!==b.dataset.c;
+  var header=document.querySelector("header"),hero=document.querySelector(".hero");
+  function top(){header.classList.toggle("over",scrollY<40)}
+  top();
+  addEventListener("scroll",top,{passive:true});
+  if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+
+  var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
+  var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
+    return{el:el,a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+  });
+  function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
+
+  function frame(now){
+    if(!running)return;
+    var dt=Math.min(.033,(now-last)/1000||0);last=now;
+    items.forEach(function(p){
+      if(!p.drag){
+        /* длинный шнурок качается медленнее; лёгкий сквозняк не даёт замереть */
+        var rest=tilt+Math.sin(now/1700+p.phase)*1.4;
+        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.7)*dt;
+        p.a=limit(p.a+p.v*dt);
+      }
+      p.el.style.transform="rotate("+p.a.toFixed(2)+"deg)";
     });
+    requestAnimationFrame(frame);
+  }
+  /* считаем движение, только пока первый экран виден */
+  new IntersectionObserver(function(e){
+    var on=e[e.length-1].isIntersecting;
+    if(on&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}
+    running=on;
+  }).observe(hero);
+
+  addEventListener("scroll",function(){
+    var d=Math.max(-40,Math.min(40,scrollY-lastY));lastY=scrollY;
+    items.forEach(function(p,i){p.v+=d*(i%2?-.35:.35)});
+  },{passive:true});
+
+  addEventListener("deviceorientation",function(e){
+    if(e.gamma!==null&&innerHeight>innerWidth)tilt=Math.max(-12,Math.min(12,-e.gamma*.35));
+  });
+
+  items.forEach(function(p){
+    var el=p.el;
+    function angle(e){
+      var r=hero.getBoundingClientRect(),x=el.offsetLeft+el.offsetWidth/2;
+      return Math.atan2(x-(e.clientX-r.left),Math.max(60,e.clientY-r.top))*180/Math.PI;
+    }
+    el.addEventListener("pointerdown",function(e){
+      if(e.button)return;
+      p.drag=true;p.moved=false;p.x=e.clientX;p.from=p.a-angle(e);p.v=0;
+    });
+    addEventListener("pointermove",function(e){
+      if(!p.drag)return;
+      if(Math.abs(e.clientX-p.x)>6)p.moved=true;
+      if(p.moved){var a=limit(p.from+angle(e));p.v=(a-p.a)*12;p.a=a}
+    });
+    function drop(){p.drag=false}
+    addEventListener("pointerup",drop);
+    addEventListener("pointercancel",drop);
+    /* потянули кулон, а не нажали: WhatsApp не открываем */
+    el.addEventListener("click",function(e){if(p.moved){e.preventDefault();p.moved=false}});
   });
 })();
