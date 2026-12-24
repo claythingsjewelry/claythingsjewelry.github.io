@@ -83,7 +83,8 @@ write(file("404.html"),`<!DOCTYPE html>
 </head>
 <body>
 <main class="nf">
-${LANGS.map(l=>`<p lang="${l}"${l==="he"?' dir="rtl"':""}>${esc(T[l].nf)}. <a href="${PATH[l]}" hreflang="${l}">${esc(T[l].cta1)}</a></p>`).join("\n")}
+<span class="logo">Clay Things</span>
+${LANGS.map(l=>`<p lang="${l}"${l==="he"?' dir="rtl"':""}>${esc(T[l].nf)} <a class="btn" href="${PATH[l]}" hreflang="${l}">${esc(T[l].cta1)}</a></p>`).join("\n")}
 </main>
 </body>
 </html>

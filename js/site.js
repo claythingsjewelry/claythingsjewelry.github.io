@@ -4,6 +4,8 @@
   function top(){header.classList.toggle("over",scrollY<40)}
   top();
   addEventListener("scroll",top,{passive:true});
+  /* без этого iPhone не показывает отклик кнопок на нажатие */
+  document.addEventListener("touchstart",function(){},{passive:true});
   if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
   /* цены выпрыгивают по очереди, когда карточка показалась на экране */
@@ -76,6 +78,6 @@
     addEventListener("pointerup",drop);
     addEventListener("pointercancel",drop);
     /* потянули кулон, а не нажали: WhatsApp не открываем */
-    el.addEventListener("click",function(e){if(p.moved){e.preventDefault();p.moved=false}});
+    el.addEventListener("click",function(e){if(p.moved&&e.detail){e.preventDefault();p.moved=false}});
   });
 })();
