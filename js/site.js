@@ -1,7 +1,9 @@
 /* Первый экран: прозрачная шапка и кулоны, которые качаются на шнурках. */
 (function(){
   var header=document.querySelector("header"),hero=document.querySelector(".hero");
-  function top(){header.classList.toggle("over",scrollY<40)}
+  /* пока кулоны падают (landed=false), шапка закрашена и не даёт им закрыть логотип */
+  var landed=!hero||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function top(){header.classList.toggle("over",landed&&scrollY<40)}
   top();
   addEventListener("scroll",top,{passive:true});
   /* сменили язык: остаёмся на том же месте страницы */
@@ -20,6 +22,40 @@
   /* без этого iPhone не показывает отклик кнопок на нажатие */
   document.addEventListener("touchstart",function(){},{passive:true});
   if(!hero)return;
+
+  /* окно изделия: крупное фото, описание и кнопка заказа */
+  var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll(".item"));
+  function show(card){
+    var q=function(c){return view.querySelector(c)},img=card.querySelector("img"),big=q(".big"),price=card.querySelector(".price"),cost=q(".cost");
+    ["srcset","width","height"].forEach(function(k){if(img.hasAttribute(k))big.setAttribute(k,img.getAttribute(k))});
+    big.sizes="(max-width:760px) 100vw, 520px";big.className="big "+img.className;big.src=img.getAttribute("src");
+    q("h2").textContent=card.querySelector("h3").textContent;
+    cost.replaceChildren.apply(cost,[].map.call(price.childNodes,function(n){return n.cloneNode(true)}));
+    /* рядом с ценой: «1 в наличии» или «Продано» */
+    var badge=card.querySelector(".badge");
+    if(badge){var left=document.createElement("small");left.textContent=badge.textContent;cost.append(left)}
+    cost.className="cost"+(price.classList.contains("ask")?" ask":"");
+    q(".what").textContent=card.dataset.about;q(".dim").textContent=card.dataset.size||"";
+    q(".buy").href=card.href;q(".buy span").textContent=card.dataset.cta;
+    view.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
+    document.documentElement.style.setProperty("--bar",innerWidth-document.documentElement.clientWidth+"px");
+    view.showModal();view.scrollTop=0;
+    history.pushState({view:1},"");
+  }
+  if(view&&view.showModal){
+    /* кнопка «назад» на телефоне закрывает окно, а не уводит с сайта */
+    addEventListener("popstate",function(){if(view.open)view.close()});
+    view.addEventListener("close",function(){if(history.state&&history.state.view)history.back()});
+    view.addEventListener("click",function(e){if(e.target===view||e.target.closest(".x"))view.close()});
+    cards.concat([].slice.call(hero.querySelectorAll(".hanger"))).forEach(function(a){
+      a.setAttribute("role","button");a.setAttribute("aria-haspopup","dialog");
+      a.addEventListener("click",function(e){
+        if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();show(a.dataset.item?cards[a.dataset.item]:a);
+      });
+      a.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();a.click()}});
+    });
+  }
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
@@ -31,11 +67,12 @@
   var side=document.documentElement.dir==="rtl"?-1:1;
   /* на узком экране кулоны висят тесно: качаются мягче и в одну сторону, чтобы не закрывать подписи */
   var narrow=innerWidth<=760;
+  var flowers=hero.querySelectorAll(".flower");
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,img:el.querySelector("img"),a:(narrow?[7,6,8]:[14,-16,12])[i%3]*side,v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+    return{el:el,flower:flowers[i],img:el.querySelector("img"),a:(narrow?[7,6,8]:[14,-16,12])[i%3]*side,v:0,drag:false,moved:false,x:0,from:0};
   });
-  /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана или карточки */
+  /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана */
   var COLORS=["#ff2e7e","#ffd23f","#19a85b","#ff4b33","#fff6e3","#7fd4ff"];
   function confetti(box,x,y,n){
     for(var i=0;i<n;i++){
@@ -60,47 +97,51 @@
 
   function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
 
+  /* считаем движение, только пока первый экран виден и кулоны качаются: успокоились, значит стоим */
+  var seen=false;
+  function wake(){if(seen&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
   function frame(now){
-    if(!running)return;
-    var dt=Math.min(.033,(now-last)/1000||0);last=now;
+    var dt=Math.min(.033,(now-last)/1000||0),still=true;last=now;
     items.forEach(function(p){
       if(!p.drag){
-        /* длинный шнурок качается медленнее; лёгкий сквозняк не даёт замереть */
-        var rest=tilt+Math.sin(now/1700+p.phase)*1.1;
-        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.85)*dt;
+        /* длинный шнурок качается медленнее */
+        p.v+=((tilt-p.a)*4200/(p.el.offsetHeight||400)-p.v*1.15)*dt;
         p.a=limit(p.a+p.v*dt);
       }
+      if(p.drag||Math.abs(p.v)>.25||Math.abs(p.a-tilt)>.08)still=false;else p.a=tilt;
       p.el.style.transform="rotate("+p.a.toFixed(2)+"deg)";
+      p.flower.style.transform="rotate("+(p.a*-1.4).toFixed(2)+"deg)";
     });
-    requestAnimationFrame(frame);
+    running=seen&&!still;
+    if(running)requestAnimationFrame(frame);
   }
-  /* считаем движение, только пока первый экран виден */
-  new IntersectionObserver(function(e){
-    var on=e[e.length-1].isIntersecting;
-    if(on&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}
-    running=on;
-  }).observe(hero);
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;wake()}).observe(hero);
 
   addEventListener("scroll",function(){
     var d=Math.max(-40,Math.min(40,scrollY-lastY));lastY=scrollY;
     items.forEach(function(p,i){p.v+=d*(narrow?.16:i%2?-.35:.35)});
+    wake();
   },{passive:true});
 
   addEventListener("deviceorientation",function(e){
-    if(e.gamma!==null&&innerHeight>innerWidth)tilt=Math.max(-12,Math.min(12,-e.gamma*.35));
+    if(e.gamma===null||innerHeight<=innerWidth)return;
+    var t=Math.max(-12,Math.min(12,-e.gamma*.35));
+    if(Math.abs(t-tilt)>.6){tilt=t;wake()}
   });
 
   items.forEach(function(p){
     var el=p.el;
     /* кулон долетел: пружинит и рассыпает конфетти */
-    el.addEventListener("animationend",function(e){if(e.target===el){squash(p.img);burst(p,10)}});
+    el.addEventListener("animationend",function(e){if(e.target!==el)return;
+      squash(p.img);burst(p,8);
+      if(p===items[items.length-1]){landed=true;top()}});
     function angle(e){
       var r=hero.getBoundingClientRect(),x=el.offsetLeft+el.offsetWidth/2;
       return Math.atan2(x-(e.clientX-r.left),Math.max(60,e.clientY-r.top))*180/Math.PI;
     }
     el.addEventListener("pointerdown",function(e){
       if(e.button)return;
-      p.drag=true;p.moved=false;p.x=e.clientX;p.from=p.a-angle(e);p.v=0;squash(p.img);
+      p.drag=true;p.moved=false;wake();p.x=e.clientX;p.from=p.a-angle(e);p.v=0;squash(p.img);
     });
     addEventListener("pointermove",function(e){
       if(!p.drag)return;
@@ -110,15 +151,12 @@
     function drop(){if(p.drag&&p.moved)burst(p,16);p.drag=false}
     addEventListener("pointerup",drop);
     addEventListener("pointercancel",drop);
-    /* потянули кулон, а не нажали: WhatsApp не открываем */
-    el.addEventListener("click",function(e){if(p.moved&&e.detail){e.preventDefault();p.moved=false}});
+    /* потянули кулон, а не нажали: окно не открываем */
+    el.addEventListener("click",function(e){if(p.moved&&e.detail){e.preventDefault();p.moved=false}},true);
   });
 
-  /* карточки: конфетти из-под пальца */
-  document.querySelectorAll(".item").forEach(function(c){
-    c.addEventListener("click",function(e){
-      var r=c.getBoundingClientRect();
-      confetti(c,e.detail?e.clientX-r.left:r.width/2,e.detail?e.clientY-r.top:r.height/2,14);
-    });
+  /* мышь задела кулон: он чуть качнулся */
+  if(matchMedia("(hover:hover)").matches)items.forEach(function(p){
+    p.img.parentNode.addEventListener("pointerenter",function(e){if(!p.drag&&Math.abs(p.v)<4){p.v+=(e.movementX<0?1:-1)*16;wake()}});
   });
 })();

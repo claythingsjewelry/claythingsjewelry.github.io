@@ -1,3 +1,4 @@
+/* gB и gMsg: подарочный набор к Ту би-Шват. После праздника (23 января 2027) убрать его из обоих текстов. */
 /* Весь текст, цены и ссылки сайта. После правки: node tools/build.mjs */
 /* Ссылки на мессенджеры. Пустая ссылка WhatsApp = кнопки ведут в Instagram. */
 export const LINKS={
@@ -13,14 +14,20 @@ ru:{
   sold:"Продано",
   waSim:"Здравствуйте! Хочу похожее изделие:",
   nf:"Такой страницы нет",
-  gB:"Запросить подарочный набор",
-  pay:"Оплата: наличные, перевод или Bit",
+  gB:"Подарочный набор к Ту би-Шват",
+  wr:"Написать мне в WhatsApp",
+  buy:"Заказать в WhatsApp",
+  ask:"Узнать цену в WhatsApp",
+  sim:"Хочу похожее",
+  close:"Закрыть",
+  size:"Размер",
+  pay:"Оплата: наличные, перевод или Bit",
   dlv:"Доставка или встреча по договорённости",
   msg:"Написать мне",
   h1:"Фрукты, которые носят на шнурке.",
   cta1:"Смотреть коллекцию",
   colT:"Сейчас в мастерской",
-  colP:"Нажмите на украшение, чтобы написать мне.",
+  colP:"Нажмите на украшение, чтобы рассмотреть его.",
   price:"Цена по запросу",
   abT:"Леплю руками, без фабричных форм.",
   abP:"Я делаю каждое украшение небольшими сериями. Оттенки смешиваю вручную, поэтому точных повторов не бывает.",
@@ -32,7 +39,6 @@ ru:{
   waHi:"Здравствуйте! Хочу заказать:",
   waQ:"Он ещё в наличии?",
   waP:"Подскажите, пожалуйста, цену.",
-  waFab:"Написать в WhatsApp",
   gMsg:"Здравствуйте! Хочу подарочный набор к Ту би-Шват.",
 },
 en:{
@@ -41,14 +47,20 @@ en:{
   sold:"Sold",
   waSim:"Hi! I'd like one similar to:",
   nf:"This page doesn't exist",
-  gB:"Request a gift set",
+  gB:"Tu BiShvat gift set",
+  wr:"Message me on WhatsApp",
+  buy:"Order on WhatsApp",
+  ask:"Ask the price on WhatsApp",
+  sim:"I want one like this",
+  close:"Close",
+  size:"Size",
   pay:"Payment: cash, bank transfer or Bit",
   dlv:"Delivery or meet-up by arrangement",
   msg:"Message me",
   h1:"Fruit you can wear.",
   cta1:"Explore the collection",
   colT:"In the studio now",
-  colP:"Tap a piece to message me.",
+  colP:"Tap a piece for a closer look.",
   price:"Price on request",
   abT:"Shaped by hand, not cast in a factory mold.",
   abP:"I make every piece in small series. I mix the shades by hand, so no two are ever exactly alike.",
@@ -60,7 +72,6 @@ en:{
   waHi:"Hi! I'd like to order:",
   waQ:"Is it still available?",
   waP:"Could you tell me the price?",
-  waFab:"Message on WhatsApp",
   gMsg:"Hi! I'd like a Tu BiShvat gift set.",
 },
 he:{
@@ -69,14 +80,20 @@ he:{
   sold:"נמכר",
   waSim:"היי! אשמח להזמין תכשיט דומה ל:",
   nf:"העמוד לא נמצא",
-  gB:"לבקשת סט מתנה",
+  gB:"סט מתנה לט״ו בשבט",
+  wr:"שלחו הודעה בוואטסאפ",
+  buy:"להזמנה בוואטסאפ",
+  ask:"לבירור המחיר בוואטסאפ",
+  sim:"אשמח לתכשיט דומה",
+  close:"סגירה",
+  size:"מידות",
   pay:"תשלום: מזומן, העברה בנקאית או ביט",
   dlv:"משלוח או מפגש בתיאום",
   msg:"שלחו הודעה",
   h1:"פירות שעונדים על שרוך.",
   cta1:"לצפייה בקולקציה",
   colT:"זמינים עכשיו",
-  colP:"לחצו על תכשיט כדי לשלוח לי הודעה.",
+  colP:"לחצו על תכשיט כדי לראות אותו מקרוב.",
   price:"המחיר בתיאום",
   abT:"בעבודת יד, בלי תבניות של מפעל.",
   abP:"כל תכשיט נעשה בכמויות קטנות, והגוונים מעורבבים ביד, כך שאין שני תכשיטים זהים.",
@@ -88,19 +105,19 @@ he:{
   waHi:"שלום! אשמח להזמין:",
   waQ:"הוא עדיין זמין?",
   waP:"אשמח לדעת מה המחיר.",
-  waFab:"הודעה בוואטסאפ",
   gMsg:"שלום! אשמח לסט מתנה לט״ו בשבט.",
 },
 };
 
 /* Изделия. price: впишите цену, например "₪60"; пустая строка = "Цена по запросу".
    stock: 1 = "1 в наличии"; 0 = "Продано" (сообщение попросит похожее); без stock = без пометки.
-   s: описание для поисковиков. hang: кулон на первом экране, картинка img/cut-имя.webp и класс .h-имя в css. */
+   s: описание в окне изделия и для поисковиков. size: размер, например "3 × 4 см"; без него строка не показывается.
+   hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
-{img:"03-klubnika-rozy",hang:"klubnika",stock:1,price:"₪119",pos:"40% 50%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый шнурок · бусины",en:"Clay · adjustable cord · beads",he:"חימר · שרוך מתכוונן · חרוזים"}},
-{img:"02-yabloko-knigi",hang:"yabloko",stock:1,price:"₪109",pos:"50% 50%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
-{img:"04-pomidor-businy",hang:"pomidor",stock:1,price:"₪99",pos:"62% 50%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
-{img:"01-klubnika-na-modeli",price:"",pos:"25% 50%",n:{ru:"Чокер «Клубника»",en:"Strawberry Choker",he:"צ׳וקר תות"},s:{ru:"Глина · длинный красный шнурок на бант",en:"Clay · long red cord, ties in a bow",he:"חימר · שרוך אדום ארוך לקשירה"}},
-{img:"06-kollektsiya-knigi",price:"",pos:"50% 40%",n:{ru:"Набор «Ягодный»",en:"Strawberry & Apple Pair",he:"זוג תות ותפוח"},s:{ru:"Глина · можно по одному или вместе",en:"Clay · one or both",he:"חימר · אחד או שניהם"}},
+{img:"03-klubnika-rozy",hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"40% 50%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый шнурок · бусины",en:"Clay · adjustable cord · beads",he:"חימר · שרוך מתכוונן · חרוזים"}},
+{img:"02-yabloko-knigi",hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",pos:"50% 50%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
+{img:"04-pomidor-businy",hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",pos:"62% 50%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
+{img:"01-klubnika-na-modeli",price:"",pos:"25% 50%",n:{ru:"Чокер «Клубника»",en:"Strawberry Choker",he:"צ׳וקר תות"},s:{ru:"Глина · длинный красный шнурок на бант",en:"Clay · long red cord, ties in a bow",he:"חימר · שרוך אדום ארוך לקשירה"}},
+{img:"06-kollektsiya-knigi",price:"",pos:"50% 40%",n:{ru:"Набор «Ягодный»",en:"Berry Set",he:"סט ״פירות יער״"},s:{ru:"Глина · можно по одному или вместе",en:"Clay · one piece or all together",he:"חימר · תליון אחד או כולם יחד"}},
 {img:"05-tri-kulona",price:"",pos:"50% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}}];
 

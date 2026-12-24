@@ -1,5 +1,7 @@
 /* Первый вход на главную: открыть сайт на языке посетителя. Выбор языка запоминается. */
 (function(){
+  /* на незащищённом адресе сразу переходим на https */
+  if(location.protocol==="http:"&&/claythingsjewelry\.com$/.test(location.hostname)){location.replace("https:"+location.href.slice(5));return}
   var pages={he:"/he/",ru:"/ru/"},saved="";
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[hreflang]");

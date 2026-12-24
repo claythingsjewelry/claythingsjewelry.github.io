@@ -1,6 +1,6 @@
 /* Собирает страницы сайта из tools/data.mjs и tools/template.html.
    Запуск из корня репозитория: node tools/build.mjs */
-import {readFileSync as read,writeFileSync as write,mkdirSync} from "node:fs";
+import {readFileSync as read,writeFileSync as write,mkdirSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {LINKS,T,P} from "./data.mjs";
 
@@ -19,34 +19,56 @@ const v=createHash("sha256").update(["css/site.css","js/lang.js","js/site.js"].m
 
 const chat=msg=>LINKS.whatsapp?LINKS.whatsapp+(msg?"?text="+encodeURIComponent(msg):""):LINKS.instagram;
 const webpWidth=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[["VP8 ",26,0x3fff],["VP8X",24,0xffffff]])if(b.toString("latin1",12,16)===id)return id==="VP8 "?[b.readUInt16LE(at)&mask,b.readUInt16LE(at+2)&mask]:[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1];throw Error("webp: "+n)};
+/* Проверка перед сборкой: опечатка в data.mjs останавливает её с понятным сообщением. */
+{
+  const bad=[],css=read(file("css/site.css"),"utf8"),keys=Object.keys(T.ru);
+  for(const l of LANGS)for(const k of new Set([...keys,...Object.keys(T[l])]))if(!T[l][k])bad.push(`нет текста «${k}» (${l})`);
+  for(const p of P){
+    for(const l of LANGS)for(const k of ["n","s",...(p.hang?["h"]:[])])if(!p[k]?.[l])bad.push(`${p.img}: нет поля ${k}.${l}`);
+    if(p.price&&!/^₪[\d,]+$/.test(p.price))bad.push(`${p.img}: цена «${p.price}», а нужно как "₪99"`);
+    if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
+    for(const f of [p.img,p.img+"-480",p.img+"-800",...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
+    const pos=".pos-"+p.pos.replace(/%/g,"").replace(" ","-");
+    if(!css.includes(pos+"{"))bad.push(`${p.img}: в css/site.css нет класса ${pos}`);
+  }
+  if(bad.length){console.error("Сборка остановлена:\n- "+bad.join("\n- "));process.exit(1)}
+}
 const srcset=n=>`/img/${n}-480.webp 480w, /img/${n}-800.webp 800w, /img/${n}.webp ${webpWidth(n)[0]}w`;
-const aboutSizes="(max-width:760px) 100vw, 560px",cardSizes="(max-width:760px) 46vw, 340px";
+const aboutSizes="(max-width:760px) 135vw, 800px",cardSizes="(max-width:760px) 41vw, 332px";
 
 const order=(p,l)=>{const t=T[l];return esc(chat(p.stock===0?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${p.price?t.waQ:t.waP}`))};
+
+/* Знак шекеля в жирном начертании слипается: рисуем его отдельно, тоньше цифр. */
+const money=s=>esc(s).replace("₪",'<i class="cur">₪</i>');
+
+/* Шнурок (тёмный кант и сам шнурок) и крепление как у настоящих кулонов: колечко обнимает шнурок и держится за петельку. */
+const CORD="M24 0C25 45 36 86 47 98Q50 101 53 98C64 86 75 45 76 0";
+const link=(c,d)=>`<svg class="link ${c}" viewBox="0 0 24 40" aria-hidden="true">${d.map(x=>`<path d="${x}"/>`.repeat(3)).join("")}</svg>`;
+const LINK=link("back",["M12 4C16.500 4 18 9 18 14S16.500 24 12 24","M12 40V31A4.500 4.500 0 0 1 12 22"])+link("front",["M12 4C7.500 4 6 9 6 14S7.500 24 12 24","M12 22A4.500 4.500 0 0 1 12 31"]);
 
 /* Кулон на шнурке для первого экрана. */
 function hanger(p,l){
   const [w,h]=webpWidth("cut-"+p.hang);
   return `
-        <a class="hanger h-${p.hang}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer" draggable="false">
-          <svg class="cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C25 45 38 82 50 100C62 82 75 45 76 0"/></svg>
-          <span class="pendant"><img src="/img/cut-${p.hang}.webp" alt="" width="${w}" height="${h}" fetchpriority="high" draggable="false"></span>
-          <span class="label"><b>${esc(p.n[l])}</b> <span>${esc(p.stock===0?T[l].sold:p.price||T[l].price)}</span></span>
+        <a class="hanger h-${p.hang}" data-item="${P.indexOf(p)}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer" draggable="false">
+          <svg class="cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CORD}"/><path d="${CORD}"/></svg>
+          <span class="pendant">${LINK}<img src="/img/cut-${p.hang}.webp" alt="" width="${w}" height="${h}" fetchpriority="high" draggable="false"></span>
+          <span class="label"><b>${esc(p.h[l])}</b> <span>${p.stock===0?esc(T[l].sold):money(p.price||T[l].price)}</span></span>
         </a>`;
 }
 
 /* Цветок-подложка за кулоном. */
 const flower=p=>`<svg class="flower h-${p.hang}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00 10.00A10.56 10.56 0 0 1 70.00 15.36A10.56 10.56 0 0 1 84.64 30.00A10.56 10.56 0 0 1 90.00 50.00A10.56 10.56 0 0 1 84.64 70.00A10.56 10.56 0 0 1 70.00 84.64A10.56 10.56 0 0 1 50.00 90.00A10.56 10.56 0 0 1 30.00 84.64A10.56 10.56 0 0 1 15.36 70.00A10.56 10.56 0 0 1 10.00 50.00A10.56 10.56 0 0 1 15.36 30.00A10.56 10.56 0 0 1 30.00 15.36A10.56 10.56 0 0 1 50.00 10.00Z"/></svg>`;
 
-/* Карточка: вся целиком открывает WhatsApp с готовым сообщением. */
+/* Карточка: открывает окно с крупным фото (js/site.js). Без скриптов ведёт сразу в WhatsApp. */
 function card(p,l){
   const t=T[l],sold=p.stock===0,[w,h]=webpWidth(p.img),pos=p.pos.replace(/%/g,"").replace(" ","-");
   const badge=sold?t.sold:p.stock?t.stock:"";
   return `
-        <a class="item${sold?" sold":""}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
+        <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l])}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
           <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}<img class="pos-${pos}" src="/img/${p.img}.webp" srcset="${srcset(p.img)}" sizes="${cardSizes}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span>
           <h3>${esc(p.n[l])}</h3>
-          <span class="price${p.price?"":" ask"}">${waIcon}${esc(p.price||t.price)}</span>
+          <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>
         </a>`;
 }
 
@@ -58,7 +80,7 @@ function jsonld(l){
     {"@type":"WebSite",name:"Clay Things",url:SITE+"/",inLanguage:LANGS},...products]}).replace(/</g,"\\u003c");
 }
 
-const langLinks=(l,names)=>LANGS.map(x=>`<a href="${PATH[x]}" hreflang="${x}" lang="${x}" aria-label="${LONG[x]}"${x===l?' aria-current="true"':""}>${names[x]}</a>`).join("");
+const langLinks=(l,names)=>LANGS.map(x=>`<a href="${PATH[x]}" hreflang="${x}" lang="${x}" aria-label="${names[x]===LONG[x]?LONG[x]:names[x]+" "+LONG[x]}"${x===l?' aria-current="true"':""}>${names[x]}</a>`).join("");
 
 for(const l of LANGS){
   const t=T[l];
@@ -66,7 +88,7 @@ for(const l of LANGS){
     alternates:[...LANGS.map(x=>[x,PATH[x]]),["x-default","/"]].map(([x,p])=>`<link rel="alternate" hreflang="${x}" href="${SITE}${p}">`).join("\n"),
     jsonld:jsonld(l),aboutSet:srcset("01-klubnika-na-modeli"),aboutSizes,
     fonts:`<link rel="preload" as="font" type="font/woff2" href="/fonts/${FONT[l]}.woff2" crossorigin>`,
-    langs:langLinks(l,SHORT),
+    langs:langLinks(l,SHORT),icon:waIcon,
     wa:esc(chat("")),waGift:esc(chat(t.gMsg)),ig:IG,fb:esc(LINKS.facebook),
     hangers:P.filter(p=>p.hang).map(flower).join("")+P.filter(p=>p.hang).map(p=>hanger(p,l)).join("")+"\n      ",
     cards:P.map(p=>card(p,l)).join("")+"\n      "};
@@ -87,11 +109,16 @@ write(file("404.html"),`<!DOCTYPE html>
 <title>Clay Things</title>
 <link rel="stylesheet" href="/css/site.css?v=${v}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ff9ccb">
 </head>
 <body>
 <main class="nf">
-<span class="logo">Clay Things</span>
-${LANGS.map(l=>`<p lang="${l}"${l==="he"?' dir="rtl"':""}>${esc(T[l].nf)} <a class="more" href="${PATH[l]}" hreflang="${l}">${esc(T[l].cta1)}</a></p>`).join("\n")}
+<a class="logo" href="/">Clay Things</a>
+<div>${flower({hang:"yabloko"})}<img src="/img/cut-yabloko.webp" alt="" width="600" height="591"></div>
+<h1>404</h1>
+${LANGS.map(l=>`<p lang="${l}" dir="${l==="he"?"rtl":"ltr"}">${esc(T[l].nf)}</p>`).join("\n")}
+<nav aria-label="Language">${LANGS.map(l=>`<a class="more" href="${PATH[l]}" hreflang="${l}" lang="${l}">${LONG[l]}</a>`).join("")}</nav>
 </main>
 </body>
 </html>
