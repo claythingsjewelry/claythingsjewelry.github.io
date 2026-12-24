@@ -40,7 +40,7 @@
     view.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
     document.documentElement.style.setProperty("--bar",innerWidth-document.documentElement.clientWidth+"px");
     view.showModal();view.scrollTop=0;
-    history.pushState({view:1},"");
+    try{history.pushState({view:1},"")}catch(x){}
   }
   if(view&&view.showModal){
     /* кнопка «назад» на телефоне закрывает окно, а не уводит с сайта */
