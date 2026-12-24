@@ -23,9 +23,11 @@
   setTimeout(fall,3000);
   Promise.all([].map.call(hero.querySelectorAll(".pendant img"),function(i){return i.decode().catch(function(){})})).then(fall);
 
+  /* на иврите кулоны стоят зеркально, и первый взмах тоже зеркальный */
+  var side=document.documentElement.dir==="rtl"?-1:1;
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+    return{el:el,a:[14,-16,12][i%3]*side,v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
   });
   function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
 
