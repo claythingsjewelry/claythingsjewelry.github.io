@@ -4,17 +4,36 @@
   function top(){header.classList.toggle("over",scrollY<40)}
   top();
   addEventListener("scroll",top,{passive:true});
-  if(!hero||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  /* сменили язык: остаёмся на том же месте страницы */
+  var parts=[].slice.call(document.querySelectorAll("section"));
+  try{
+    var at=JSON.parse(sessionStorage.getItem("ct-at"));sessionStorage.removeItem("ct-at");
+    if(at&&parts[at[0]]&&!location.hash)scrollTo({top:parts[at[0]].offsetTop+at[1]*parts[at[0]].offsetHeight,behavior:"instant"});
+  }catch(x){}
+  document.addEventListener("click",function(e){
+    if(!e.target.closest("a[hreflang]"))return;
+    for(var i=parts.length-1;i>=0;i--)if(scrollY>=parts[i].offsetTop-120){
+      try{sessionStorage.setItem("ct-at",JSON.stringify([i,(scrollY-parts[i].offsetTop)/parts[i].offsetHeight]))}catch(x){}
+      break;
+    }
+  });
+  /* без этого iPhone не показывает отклик кнопок на нажатие */
+  document.addEventListener("touchstart",function(){},{passive:true});
+  if(!hero)return;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
   function fall(){hero.classList.remove("wait")}
-  hero.classList.add("wait");
   setTimeout(fall,3000);
   Promise.all([].map.call(hero.querySelectorAll(".pendant img"),function(i){return i.decode().catch(function(){})})).then(fall);
 
+  /* на иврите кулоны стоят зеркально, и первый взмах тоже зеркальный */
+  var side=document.documentElement.dir==="rtl"?-1:1;
+  /* на узком экране кулоны висят тесно: качаются мягче и в одну сторону, чтобы не закрывать подписи */
+  var narrow=innerWidth<=760;
   var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,img:el.querySelector("img"),a:[14,-16,12][i%3],v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
+    return{el:el,img:el.querySelector("img"),a:(narrow?[7,6,8]:[14,-16,12])[i%3]*side,v:0,drag:false,moved:false,x:0,from:0,phase:i*2.1};
   });
   /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана или карточки */
   var COLORS=["#ff2e7e","#ffd23f","#19a85b","#ff4b33","#fff6e3","#7fd4ff"];
@@ -47,8 +66,8 @@
     items.forEach(function(p){
       if(!p.drag){
         /* длинный шнурок качается медленнее; лёгкий сквозняк не даёт замереть */
-        var rest=tilt+Math.sin(now/1700+p.phase)*1.4;
-        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.7)*dt;
+        var rest=tilt+Math.sin(now/1700+p.phase)*1.1;
+        p.v+=((rest-p.a)*4200/(p.el.offsetHeight||400)-p.v*.85)*dt;
         p.a=limit(p.a+p.v*dt);
       }
       p.el.style.transform="rotate("+p.a.toFixed(2)+"deg)";
@@ -64,7 +83,7 @@
 
   addEventListener("scroll",function(){
     var d=Math.max(-40,Math.min(40,scrollY-lastY));lastY=scrollY;
-    items.forEach(function(p,i){p.v+=d*(i%2?-.35:.35)});
+    items.forEach(function(p,i){p.v+=d*(narrow?.16:i%2?-.35:.35)});
   },{passive:true});
 
   addEventListener("deviceorientation",function(e){
@@ -92,7 +111,7 @@
     addEventListener("pointerup",drop);
     addEventListener("pointercancel",drop);
     /* потянули кулон, а не нажали: WhatsApp не открываем */
-    el.addEventListener("click",function(e){if(p.moved){e.preventDefault();p.moved=false}});
+    el.addEventListener("click",function(e){if(p.moved&&e.detail){e.preventDefault();p.moved=false}});
   });
 
   /* карточки: конфетти из-под пальца */

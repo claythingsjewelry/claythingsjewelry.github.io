@@ -8,6 +8,8 @@ const root=new URL("../",import.meta.url),file=p=>new URL(p,root);
 const SITE="https://claythingsjewelry.com",IG="https://www.instagram.com/clay_things_jewelry";
 const PATH={en:"/",ru:"/ru/",he:"/he/"},LOCALE={en:"en_US",ru:"ru_RU",he:"he_IL"};
 const SHORT={en:"EN",ru:"RU",he:"HE"},LONG={en:"English",ru:"Русский",he:"עברית"};
+/* Шрифт нужного алфавита грузим сразу, чтобы буквы не перескакивали. */
+const FONT={en:"rubik-latin",ru:"rubik-cyrillic",he:"rubik-hebrew"};
 const LANGS=Object.keys(PATH);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const template=read(file("tools/template.html"),"utf8");
@@ -20,7 +22,7 @@ const webpWidth=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[
 const srcset=n=>`/img/${n}-480.webp 480w, /img/${n}-800.webp 800w, /img/${n}.webp ${webpWidth(n)[0]}w`;
 const aboutSizes="(max-width:760px) 100vw, 560px",cardSizes="(max-width:760px) 46vw, 340px";
 
-const order=(p,l)=>{const t=T[l];return esc(chat(p.stock===0?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${t.waQ}`))};
+const order=(p,l)=>{const t=T[l];return esc(chat(p.stock===0?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${p.price?t.waQ:t.waP}`))};
 
 /* Кулон на шнурке для первого экрана. */
 function hanger(p,l){
@@ -28,7 +30,7 @@ function hanger(p,l){
   return `
         <a class="hanger h-${p.hang}" href="${order(p,l)}" target="_blank" rel="noopener noreferrer" draggable="false">
           <svg class="cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C25 45 38 82 50 100C62 82 75 45 76 0"/></svg>
-          <span class="pendant"><img src="/img/cut-${p.hang}.webp" alt="" width="${w}" height="${h}" draggable="false"></span>
+          <span class="pendant"><img src="/img/cut-${p.hang}.webp" alt="" width="${w}" height="${h}" fetchpriority="high" draggable="false"></span>
           <span class="label"><b>${esc(p.n[l])}</b> <span>${esc(p.stock===0?T[l].sold:p.price||T[l].price)}</span></span>
         </a>`;
 }
@@ -63,6 +65,7 @@ for(const l of LANGS){
   const vars={lang:l,dir:l==="he"?"rtl":"ltr",v,title:esc(t.title),desc:esc(t.desc),url:SITE+PATH[l],locale:LOCALE[l],
     alternates:[...LANGS.map(x=>[x,PATH[x]]),["x-default","/"]].map(([x,p])=>`<link rel="alternate" hreflang="${x}" href="${SITE}${p}">`).join("\n"),
     jsonld:jsonld(l),aboutSet:srcset("01-klubnika-na-modeli"),aboutSizes,
+    fonts:`<link rel="preload" as="font" type="font/woff2" href="/fonts/${FONT[l]}.woff2" crossorigin>`,
     langs:langLinks(l,SHORT),
     wa:esc(chat("")),waGift:esc(chat(t.gMsg)),ig:IG,fb:esc(LINKS.facebook),
     hangers:P.filter(p=>p.hang).map(flower).join("")+P.filter(p=>p.hang).map(p=>hanger(p,l)).join("")+"\n      ",
@@ -87,7 +90,8 @@ write(file("404.html"),`<!DOCTYPE html>
 </head>
 <body>
 <main class="nf">
-${LANGS.map(l=>`<p lang="${l}"${l==="he"?' dir="rtl"':""}>${esc(T[l].nf)}. <a href="${PATH[l]}" hreflang="${l}">${esc(T[l].cta1)}</a></p>`).join("\n")}
+<span class="logo">Clay Things</span>
+${LANGS.map(l=>`<p lang="${l}"${l==="he"?' dir="rtl"':""}>${esc(T[l].nf)} <a class="more" href="${PATH[l]}" hreflang="${l}">${esc(T[l].cta1)}</a></p>`).join("\n")}
 </main>
 </body>
 </html>
