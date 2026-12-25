@@ -9,7 +9,7 @@ export const LINKS={
 export const T={
 ru:{
   title:"Clay Things — украшения из глины ручной работы, Израиль",
-  desc:"Кулоны-фрукты из глины ручной работы из маленькой мастерской в Израиле: помидор ₪99, яблоко ₪109, клубника ₪119. Заказ в WhatsApp.",
+  desc:"Украшения из глины ручной работы из маленькой мастерской в Израиле: кулоны, серьги, брелоки и наборы. Цены от ₪89 до ₪279. Заказ в WhatsApp.",
   sold:"Продано",
   waSim:"Здравствуйте! Хочу похожее изделие:",
   nf:"Такой страницы нет",
@@ -40,12 +40,12 @@ ru:{
   lg:"Язык",
   stock:"1 в наличии",
   waHi:"Здравствуйте! Хочу заказать:",
-  waQ:"Он ещё в наличии?",
+  waQ:"Это ещё в наличии?",
   waP:"Подскажите, пожалуйста, цену.",
 },
 en:{
   title:"Clay Things — handmade clay jewelry from Israel",
-  desc:"Handmade clay fruit pendants from a small studio in Israel: tomato ₪99, apple ₪109, strawberry ₪119. Order on WhatsApp.",
+  desc:"Handmade clay jewelry from a small studio in Israel: pendants, earrings, keychains and sets. Prices from ₪89 to ₪279. Order on WhatsApp.",
   sold:"Sold",
   waSim:"Hi! I'd like one similar to:",
   nf:"This page doesn't exist",
@@ -81,7 +81,7 @@ en:{
 },
 he:{
   title:"Clay Things — תכשיטי חימר בעבודת יד, ישראל",
-  desc:"תליוני פירות מחימר בעבודת יד מסטודיו קטן בישראל: עגבנייה ₪99, תפוח ₪109, תות ₪119. הזמנה בוואטסאפ.",
+  desc:"תכשיטי חימר בעבודת יד מסטודיו קטן בישראל: תליונים, עגילים, מחזיקי מפתחות וסטים. מחירים מ־₪89 עד ₪279. הזמנה בוואטסאפ.",
   sold:"נמכר",
   waSim:"היי! אשמח להזמין תכשיט דומה ל:",
   nf:"העמוד לא נמצא",
@@ -112,7 +112,7 @@ he:{
   lg:"שפה",
   stock:"נשאר אחד",
   waHi:"שלום! אשמח להזמין:",
-  waQ:"הוא עדיין זמין?",
+  waQ:"זה עדיין זמין?",
   waP:"אשמח לדעת מה המחיר.",
 },
 };
@@ -133,11 +133,11 @@ export const P=[
 {img:"cover-klubnika",pos:"50% 60%",more:[{img:"03-klubnika-rozy",pos:"50% 60%"},{img:"14-klubnika-na-shee",pos:"60% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый малиновый шнурок, завязывается на бант · бусины",en:"Clay · adjustable raspberry cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע פטל שנקשר בפפיון · חרוזים"}},
 {img:"cover-yabloko",more:[{img:"02-yabloko-knigi",pos:"50% 65%"},{img:"07-yabloko-na-modeli",pos:"70% 50%"}],hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый коричневый шнурок, завязывается на бант · бусины",en:"Clay · adjustable brown cord that ties in a bow · beads",he:"חימר · שרוך חום מתכוונן שנקשר בפפיון · חרוזים"}},
 {img:"cover-pomidor",pos:"50% 60%",more:[{img:"04-pomidor-businy",pos:"50% 55%"},{img:"08-pomidor-na-modeli",pos:"30% 50%"}],hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый кремовый шнурок, завязывается на бант · бусины",en:"Clay · adjustable cream cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע שמנת שנקשר בפפיון · חרוזים"}},
-{img:"cover-ogorod",more:[{img:"05-tri-kulona",pos:"47% 50%"},{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}},
+{img:"cover-ogorod",more:[{img:"05-tri-kulona",pos:"47% 50%"},{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"₪279",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}},
 /* Названия следующих изделий временные. */
-{img:"cover-bantik",more:[{img:"09-serdce-bantik",pos:"50% 50%"}],video:"bantik",price:"",n:{ru:"Кулон «Бантик»",en:"Bow Pendant",he:"תליון פפיון"},s:{ru:"Белое сердце с бирюзовым краем и бантиком · бархатная лента",en:"White heart with a teal edge and a bow · velvet ribbon",he:"לב לבן עם שוליים בטורקיז ופפיון · סרט קטיפה"}},
-{img:"cover-zemlyanika",more:[{img:"10-serdce-vetochka",pos:"50% 50%"},{img:"11-serdce-vetochka-kamen",pos:"50% 50%"}],video:"vetochka",price:"",n:{ru:"Кулон «Земляника»",en:"Wild Strawberry Pendant",he:"תליון תות בר"},s:{ru:"Розовое сердце с красным краем и веточкой земляники · белая кружевная лента",en:"Pink heart with a red edge and a wild strawberry sprig · white lace ribbon",he:"לב ורוד עם שוליים אדומים וענף תות בר · סרט תחרה לבן"}},
-{img:"cover-granat",more:[{img:"12-brelok-granat",pos:"50% 83%"}],video:"granat",price:"",n:{ru:"Брелок «Гранат»",en:"Pomegranate Keychain",he:"מחזיק מפתחות רימון"},s:{ru:"Маленький гранат · бусины · бордовая лента · кольцо для ключей",en:"Small pomegranate · beads · burgundy ribbon · key ring",he:"רימון קטן · חרוזים · סרט בורדו · טבעת למפתחות"}},
-{img:"cover-cvetok",more:[{img:"13-komplekt-cvetok",pos:"50% 55%"}],price:"",n:{ru:"Комплект «Цветок»",en:"Flower Set",he:"סט ״פרח״"},s:{ru:"Кулон-сердце на белом шнурке и пара серёжек · красный цветок и зелёные листики",en:"Heart pendant on a white cord and a pair of earrings · red flower and green leaves",he:"תליון לב על שרוך לבן וזוג עגילים · פרח אדום ועלים ירוקים"}},
-{img:"cover-sergi-limon",price:"",n:{ru:"Серьги «Лимон»",en:"Lemon Earrings",he:"עגילי לימון"},s:{ru:"Лимоны с зелёным листиком · тёмно-синие бусины · синие нити",en:"Lemons with a green leaf · navy beads · blue thread",he:"לימונים עם עלה ירוק · חרוזים כחולים כהים · חוטים כחולים"}},
-{img:"cover-brelok-limon",price:"",n:{ru:"Брелок «Лимон»",en:"Lemon Keychain",he:"מחזיק מפתחות לימון"},s:{ru:"Маленький лимон · голубые и расписные бусины · белая лента · кольцо для ключей",en:"Small lemon · blue and painted beads · white ribbon · key ring",he:"לימון קטן · חרוזים תכולים ומצוירים · סרט לבן · טבעת למפתחות"}}];
+{img:"cover-bantik",more:[{img:"09-serdce-bantik",pos:"50% 50%"}],video:"bantik",price:"₪129",n:{ru:"Кулон «Бантик»",en:"Bow Pendant",he:"תליון פפיון"},s:{ru:"Белое сердце с бирюзовым краем и бантиком · бархатная лента",en:"White heart with a teal edge and a bow · velvet ribbon",he:"לב לבן עם שוליים בטורקיז ופפיון · סרט קטיפה"}},
+{img:"cover-zemlyanika",more:[{img:"10-serdce-vetochka",pos:"50% 50%"},{img:"11-serdce-vetochka-kamen",pos:"50% 50%"}],video:"vetochka",price:"₪129",n:{ru:"Кулон «Земляника»",en:"Wild Strawberry Pendant",he:"תליון תות בר"},s:{ru:"Розовое сердце с красным краем и веточкой земляники · белая кружевная лента",en:"Pink heart with a red edge and a wild strawberry sprig · white lace ribbon",he:"לב ורוד עם שוליים אדומים וענף תות בר · סרט תחרה לבן"}},
+{img:"cover-granat",more:[{img:"12-brelok-granat",pos:"50% 83%"}],video:"granat",price:"₪89",n:{ru:"Брелок «Гранат»",en:"Pomegranate Keychain",he:"מחזיק מפתחות רימון"},s:{ru:"Маленький гранат · бусины · бордовая лента · кольцо для ключей",en:"Small pomegranate · beads · burgundy ribbon · key ring",he:"רימון קטן · חרוזים · סרט בורדו · טבעת למפתחות"}},
+{img:"cover-cvetok",more:[{img:"13-komplekt-cvetok",pos:"50% 55%"}],price:"₪189",n:{ru:"Комплект «Цветок»",en:"Flower Set",he:"סט ״פרח״"},s:{ru:"Кулон-сердце на белом шнурке и пара серёжек · красный цветок и зелёные листики",en:"Heart pendant on a white cord and a pair of earrings · red flower and green leaves",he:"תליון לב על שרוך לבן וזוג עגילים · פרח אדום ועלים ירוקים"}},
+{img:"cover-sergi-limon",price:"₪99",n:{ru:"Серьги «Лимон»",en:"Lemon Earrings",he:"עגילי לימון"},s:{ru:"Лимоны с зелёным листиком · тёмно-синие бусины · синие нити",en:"Lemons with a green leaf · navy beads · blue thread",he:"לימונים עם עלה ירוק · חרוזים כחולים כהים · חוטים כחולים"}},
+{img:"cover-brelok-limon",price:"₪89",n:{ru:"Брелок «Лимон»",en:"Lemon Keychain",he:"מחזיק מפתחות לימון"},s:{ru:"Маленький лимон · голубые и расписные бусины · белая лента · кольцо для ключей",en:"Small lemon · blue and painted beads · white ribbon · key ring",he:"לימון קטן · חרוזים תכולים ומצוירים · סרט לבן · טבעת למפתחות"}}];
