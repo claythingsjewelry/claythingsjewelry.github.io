@@ -19,6 +19,10 @@
       break;
     }
   });
+  /* рамка вокруг выбранного нужна только тем, кто ходит по сайту клавишей Tab */
+  var root=document.documentElement;
+  addEventListener("pointerdown",function(){root.classList.add("mouse")},true);
+  addEventListener("keydown",function(e){if(e.key==="Tab"||/^Arrow/.test(e.key))root.classList.remove("mouse")},true);
   /* без этого iPhone не показывает отклик кнопок на нажатие */
   document.addEventListener("touchstart",function(){},{passive:true});
   if(!hero)return;
@@ -93,7 +97,7 @@
   if(calm)return;
 
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
-  function fall(){hero.classList.remove("wait")}
+  function fall(){if(!hero.classList.contains("wait"))return;hero.classList.remove("wait");items.forEach(function(p){if(!p.drag)swing(p)})}
   setTimeout(fall,3000);
   Promise.all([].map.call(hero.querySelectorAll(".pendant img"),function(i){return i.decode().catch(function(){})})).then(fall);
 
@@ -102,9 +106,10 @@
   /* на узком экране кулоны висят тесно: качаются мягче и в одну сторону, чтобы не закрывать подписи */
   var narrow=innerWidth<=760;
   var flowers=hero.querySelectorAll(".flower");
-  var MAX=28,tilt=0,last=0,lastY=scrollY,running=false;
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    return{el:el,flower:flowers[i],img:el.querySelector("img"),a:(narrow?[7,6,8]:[14,-16,12])[i%3]*side,v:0,drag:false,moved:false,x:0,from:0};
+    var p={el:el,flower:flowers[i],img:el.querySelector("img"),a:(narrow?[5,4,6]:[9,-10,8])[i%3]*side,v:0,path:null,runs:[],drag:false,moved:false,x:0,from:0,goal:0};
+    pose(p,p.a);
+    return p;
   });
   /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана */
   var COLORS=["#ff2e7e","#ffd23f","#19a85b","#ff4b33","#fff6e3","#7fd4ff"];
@@ -122,46 +127,60 @@
     }
   }
   function squash(img){
-    img.animate([{transform:"scale(1)"},{transform:"scale(1.14,.86)"},{transform:"scale(.92,1.1)"},{transform:"scale(1.05,.96)"},{transform:"scale(1)"}],{duration:520,easing:"ease-out"});
+    img.animate([{transform:"none"},{transform:"scale(1.045,.955)"},{transform:"scale(.985,1.015)"},{transform:"none"}],{duration:900,easing:"ease-in-out"});
   }
   function burst(p,n){
     var h=hero.getBoundingClientRect(),r=p.img.getBoundingClientRect();
     confetti(hero,r.left-h.left+r.width/2,r.top-h.top+r.height/2,n);
   }
 
-  function limit(a){return Math.max(-MAX,Math.min(MAX,a))}
-
-  /* считаем движение, только пока первый экран виден и кулоны качаются: успокоились, значит стоим */
-  var seen=false;
-  function wake(){if(seen&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
-  function frame(now){
-    var dt=Math.min(.033,(now-last)/1000||0),still=true;last=now;
-    items.forEach(function(p){
-      if(!p.drag){
-        /* длинный шнурок качается медленнее */
-        p.v+=((tilt-p.a)*4200/(p.el.offsetHeight||400)-p.v*1.15)*dt;
-        p.a=limit(p.a+p.v*dt);
-      }
-      if(p.drag||Math.abs(p.v)>.25||Math.abs(p.a-tilt)>.08)still=false;else p.a=tilt;
-      p.el.style.transform="rotate("+p.a.toFixed(2)+"deg)";
-      p.flower.style.transform="rotate("+(p.a*-1.4).toFixed(2)+"deg)";
-    });
-    running=seen&&!still;
-    if(running)requestAnimationFrame(frame);
+  /* Качание. Весь путь до полной остановки считаем заранее и отдаём браузеру готовой анимацией:
+     её ведёт видеокарта, поэтому нет ни рывков, ни дрожи, даже когда страница занята. */
+  var STEP=1/60;
+  function turn(a){return"rotate("+a.toFixed(4)+"deg)"}
+  function pose(p,a){p.el.style.transform=turn(a);p.flower.style.transform=turn(a*-.5)}
+  /* где кулон сейчас: угол и скорость */
+  function now(p){
+    if(!p.path)return;
+    var t=(p.runs[0].currentTime||0)/1000/STEP,i=Math.min(p.path.length-2,Math.floor(t)),k=Math.min(1,t-i);
+    p.v=(p.path[i+1]-p.path[i])/STEP;p.a=p.path[i]+(p.path[i+1]-p.path[i])*k;
   }
-  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;wake()}).observe(hero);
-
-  addEventListener("scroll",function(){
-    var d=Math.max(-40,Math.min(40,scrollY-lastY));lastY=scrollY;
-    items.forEach(function(p,i){p.v+=d*(narrow?.16:i%2?-.35:.35)});
-    wake();
-  },{passive:true});
-
-  addEventListener("deviceorientation",function(e){
-    if(e.gamma===null||innerHeight<=innerWidth)return;
-    var t=Math.max(-12,Math.min(12,-e.gamma*.35));
-    if(Math.abs(t-tilt)>.6){tilt=t;wake()}
-  });
+  function stop(p){now(p);pose(p,p.a);p.runs.forEach(function(r){r.onfinish=null;r.cancel()});p.runs=[];p.path=null}
+  /* push: мягкий толчок, он нарастает и спадает за полсекунды */
+  function swing(p,push){
+    stop(p);
+    /* длинный шнурок качается медленнее: один взмах туда и обратно 2,8–3,8 секунды */
+    var w=2*Math.PI/Math.max(2.8,Math.min(3.8,3.1*Math.sqrt((p.el.offsetHeight||450)/450)));
+    var a=p.a,v=p.v,t=0,path=[a],n;
+    while(t<14){
+      for(n=0;n<4;n++){
+        var f=push&&t<.6?push*(1-Math.cos(t/.6*2*Math.PI))/.6:0;
+        v+=(f-w*w*a-(1+t*.12)*v)*STEP/4;a+=v*STEP/4;t+=STEP/4;
+      }
+      path.push(a);
+      if(t>1&&Math.abs(a)<.05&&Math.abs(v)<.08)break;
+    }
+    /* последнюю секунду движение плавно сходит на нет */
+    var end=path.length-1,tail=Math.min(60,end);
+    for(n=0;n<=tail;n++){var k=n/tail;path[end-tail+n]*=1-k*k*k*(k*(k*6-15)+10)}
+    p.path=path;p.a=p.v=0;pose(p,0);
+    p.runs=[[p.el,1],[p.flower,-.5]].map(function(x){
+      return x[0].animate(path.map(function(a){return{transform:turn(a*x[1])}}),{duration:end*STEP*1000});
+    });
+    p.runs[0].onfinish=function(){p.path=null;p.runs=[]};
+  }
+  /* тянем рукой: кулон догоняет палец мягко, а не прыгает за ним; у края натягивается всё туже */
+  function soft(a){return 26*Math.tanh(a/26)}
+  function pull(p){
+    var last=performance.now();
+    requestAnimationFrame(function step(t){
+      if(!p.drag)return;
+      var dt=Math.max(.001,Math.min(.05,(t-last)/1000));last=t;
+      var a=p.a+(p.goal-p.a)*(1-Math.exp(-dt/.06));
+      p.v+=((a-p.a)/dt-p.v)*(1-Math.exp(-dt/.05));p.a=a;pose(p,a);
+      requestAnimationFrame(step);
+    });
+  }
 
   items.forEach(function(p){
     var el=p.el;
@@ -175,22 +194,31 @@
     }
     el.addEventListener("pointerdown",function(e){
       if(e.button)return;
-      p.drag=true;p.moved=false;wake();p.x=e.clientX;p.from=p.a-angle(e);p.v=0;squash(p.img);
+      stop(p);p.drag=true;p.moved=false;p.x=e.clientX;p.goal=p.a;p.from=p.a-angle(e);pull(p);
     });
     addEventListener("pointermove",function(e){
       if(!p.drag)return;
       if(Math.abs(e.clientX-p.x)>6)p.moved=true;
-      if(p.moved){var a=limit(p.from+angle(e));p.v=(a-p.a)*12;p.a=a}
+      if(p.moved)p.goal=soft(p.from+angle(e));
     });
-    function drop(){if(p.drag&&p.moved)burst(p,16);p.drag=false}
+    function drop(){
+      if(!p.drag)return;
+      p.drag=false;p.v=Math.max(-60,Math.min(60,p.v));
+      if(p.moved)burst(p,16);
+      swing(p);
+    }
     addEventListener("pointerup",drop);
     addEventListener("pointercancel",drop);
     /* потянули кулон, а не нажали: окно не открываем */
     el.addEventListener("click",function(e){if(p.moved&&e.detail){e.preventDefault();p.moved=false}},true);
   });
 
-  /* мышь задела кулон: он чуть качнулся */
+  /* мышь задела спокойный кулон: он мягко качнулся */
   if(matchMedia("(hover:hover)").matches)items.forEach(function(p){
-    p.img.parentNode.addEventListener("pointerenter",function(e){if(!p.drag&&Math.abs(p.v)<4){p.v+=(e.movementX<0?1:-1)*16;wake()}});
+    p.img.parentNode.addEventListener("pointerenter",function(e){
+      if(p.drag||e.buttons||e.pointerType==="touch")return;
+      now(p);
+      if(!p.path||Math.abs(p.a)+Math.abs(p.v)<1.5)swing(p,(e.movementX<0?1:-1)*9);
+    });
   });
 })();
