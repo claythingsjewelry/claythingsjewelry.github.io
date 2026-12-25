@@ -74,7 +74,7 @@ function card(p,l){
 
 function jsonld(l){
   const products=P.filter(p=>p.price).map(p=>({"@type":"Product",name:p.n[l],description:p.s[l],image:`${SITE}/img/${p.img}.webp`,brand:{"@id":SITE+"/#org"},
-    offers:{"@type":"Offer",price:p.price.replace(/[^\d.]/g,""),priceCurrency:"ILS",availability:"https://schema.org/"+(p.stock===0?"SoldOut":"InStock"),url:SITE+PATH[l],seller:{"@id":SITE+"/#org"}}}));
+    offers:{"@type":"Offer",price:p.price.replace(/[^\d.]/g,""),priceCurrency:"ILS",...(p.stock===undefined?{}:{availability:"https://schema.org/"+(p.stock===0?"SoldOut":"InStock")}),url:SITE+PATH[l],seller:{"@id":SITE+"/#org"}}}));
   return JSON.stringify({"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":SITE+"/#org",name:"Clay Things",url:SITE+"/",logo:SITE+"/apple-touch-icon.png",sameAs:[IG,LINKS.facebook]},
     {"@type":"WebSite",name:"Clay Things",url:SITE+"/",inLanguage:LANGS},...products]}).replace(/</g,"\\u003c");
