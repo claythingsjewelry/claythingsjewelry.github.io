@@ -186,6 +186,8 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .shots :is(img,video){display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 /* обложка видна целиком */
 .view .cover{object-fit:contain;background:#fff}
+/* вытянутое изделие в видео тоже видно целиком (поле whole), по бокам размытый кадр того же видео */
+.shots .whole{object-fit:contain;background:url(/video/granat-fon.webp) center/cover}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
 .thumbs{display:flex;gap:10px;padding-top:12px}
 .thumbs:empty{display:none}
