@@ -203,6 +203,8 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .shots .whole{object-fit:contain;background:center/cover}
 .shots .fon-brelok-limon{background-image:url(/img/fon-brelok-limon.webp)}
 .shots .fon-kniga{background-image:url(/img/fon-kniga.webp)}
+.shots .fon-granat{background-image:url(/img/fon-granat.webp)}
+.shots .fon-kruzhevo{background-image:url(/img/fon-kruzhevo.webp)}
 .shots .fon-cvetok{background-image:url(/img/fon-cvetok.webp)}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
 .thumbs{display:flex;gap:10px;padding-top:12px}
