@@ -202,6 +202,7 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 /* вытянутое изделие в видео тоже видно целиком (поле whole), по бокам размытый кадр того же видео */
 .shots .whole{object-fit:contain;background:url(/video/granat-fon.webp) center/cover}
 .shots .fon-brelok-limon{background-image:url(/img/fon-brelok-limon.webp)}
+.shots .fon-kniga{background-image:url(/img/fon-kniga.webp)}
 .shots .fon-cvetok{background-image:url(/img/fon-cvetok.webp)}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
 .thumbs{display:flex;gap:10px;padding-top:12px}
@@ -276,7 +277,8 @@ section{padding-block:72px 60px}
 .info h2{font-size:1.75rem;padding:0}
 .cost{font-size:1.5rem;margin-top:8px}
 .view .terms{margin:10px 0 16px;line-height:1.4}
-.buy{display:flex;justify-content:center}
+/* кнопка заказа всегда видна, даже если описание длиннее экрана */
+.buy{display:flex;justify-content:center;position:sticky;bottom:10px;z-index:1}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 }
 @media(max-width:560px){.write{width:44px;padding:0}.write span{display:none}}
@@ -301,7 +303,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .h-klubnika.hanger,.h-klubnika.flower{--size:min(40vw,var(--h)*.29)}
 .h-yabloko{--x:53%}
 .h-pomidor{--len:66px}
-.view .shots{height:33dvh}
+.view .shots{height:44dvh}
 .hero h1{font-size:7.4vw}
 }
 /* телефон боком: кулоны слева, заголовок и кнопка рядом */
@@ -335,14 +337,5 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
 .pos-50-50{object-position:50% 50%}
-.pos-50-83{object-position:50% 83%}
-.pos-50-60{object-position:50% 60%}
-.pos-50-65{object-position:50% 65%}
-.pos-50-55{object-position:50% 55%}
-.pos-47-50{object-position:47% 50%}
+.pos-50-80{object-position:50% 80%}
 
-.pos-73-70{object-position:73% 70%}
-.pos-70-70{object-position:70% 70%}
-.pos-26-70{object-position:26% 70%}
-.pos-30-45{object-position:30% 45%}
-.pos-50-75{object-position:50% 75%}
