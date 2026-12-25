@@ -133,7 +133,7 @@ write(file("404.html"),`<!DOCTYPE html>
 <body>
 <main class="nf">
 <a class="logo" href="/">Clay Things</a>
-<div>${flower({hang:"yabloko"})}<img src="/img/cut-yabloko.webp" alt="" width="600" height="591"></div>
+<div>${flower({hang:"yabloko"})}<img src="/img/cut-yabloko.webp" alt="" width="560" height="512"></div>
 <h1>404</h1>
 ${LANGS.map(l=>`<p lang="${l}" dir="${l==="he"?"rtl":"ltr"}">${esc(T[l].nf)}</p>`).join("\n")}
 <nav aria-label="Language">${LANGS.map(l=>`<a class="more" href="${PATH[l]}" hreflang="${l}" lang="${l}">${LONG[l]}</a>`).join("")}</nav>
