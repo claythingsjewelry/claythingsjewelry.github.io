@@ -2,7 +2,7 @@
 (function(){
   var header=document.querySelector("header"),hero=document.querySelector(".hero");
   /* пока кулоны падают (landed=false), шапка закрашена и не даёт им закрыть логотип */
-  var landed=!hero||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,landed=!hero||calm;
   function top(){header.classList.toggle("over",landed&&scrollY<40)}
   top();
   addEventListener("scroll",top,{passive:true});
@@ -24,8 +24,7 @@
   if(!hero)return;
 
   /* окно изделия: крупное фото, описание и кнопка заказа */
-  var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll(".item"));
-  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll("a.item"));
   function show(card){
     var q=function(c){return view.querySelector(c)},price=card.querySelector(".price"),cost=q(".cost"),name=card.querySelector("h3").textContent;
     /* фото: главное и остальные из <template>; листаются пальцем или миниатюрами */
@@ -37,10 +36,12 @@
       big.sizes="(max-width:760px) 100vw, 520px";big.loading="eager";big.alt=img.alt||name;shots.append(big);
       if(photos.length<2)return;
       var b=document.createElement("button"),small=document.importNode(img,false);
-      small.sizes="52px";small.loading="eager";small.alt="";b.type="button";b.setAttribute("aria-label",big.alt);b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
+      small.sizes="56px";small.loading="eager";small.alt="";b.type="button";b.setAttribute("aria-label",big.alt+", "+(i+1));b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
       b.addEventListener("click",function(){shots.scrollTo({left:big.offsetLeft-shots.firstChild.offsetLeft,behavior:calm?"auto":"smooth"})});
     });
     shots.style.aspectRatio=photos[0].getAttribute("width")+"/"+photos[0].getAttribute("height");
+    /* несколько фото листаются и стрелками с клавиатуры */
+    shots.tabIndex=photos.length>1?0:-1;
     q("h2").textContent=name;
     cost.replaceChildren.apply(cost,[].map.call(price.childNodes,function(n){return n.cloneNode(true)}));
     /* рядом с ценой: «1 в наличии» или «Продано» */
@@ -72,7 +73,7 @@
       a.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();a.click()}});
     });
   }
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  if(calm)return;
 
   /* кулоны падают, когда их картинки уже загрузились, но ждём не дольше 3 секунд */
   function fall(){hero.classList.remove("wait")}
