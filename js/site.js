@@ -55,7 +55,7 @@
     photos.forEach(function(img,i){
       /* место фото, само фото в своих пропорциях и лупа в его углу */
       var big=document.importNode(img,false),slide=document.createElement("div"),pic=document.createElement("div"),b=loupe.cloneNode(true);
-      big.sizes="(max-width:760px) 100vw, 640px";big.loading="eager";big.alt=img.alt||name;big.className="";
+      big.sizes="(max-width:760px) 100vw, 640px";big.loading="eager";big.alt=(img.alt||name)+(photos.length>1?", "+(i+1):"");big.className="";
       /* пока крупная обложка грузится, на её месте уже загруженная с карточки */
       if(!i&&img.currentSrc)big.style.backgroundImage="url("+img.currentSrc+")";
       slide.className="slide "+img.className;pic.className="pic";pic.style.setProperty("--r",img.getAttribute("width")/img.getAttribute("height"));
@@ -63,7 +63,7 @@
       if(photos.length<2)return;
       var t=document.createElement("button"),small=document.importNode(img,false);
       small.sizes="56px";small.loading="eager";small.alt="";
-      t.type="button";t.setAttribute("aria-label",big.alt+", "+(i+1));t.append(small);thumbs.append(t);
+      t.type="button";t.setAttribute("aria-label",big.alt);t.append(small);thumbs.append(t);
       t.addEventListener("click",function(){go(i)});
     });
     /* несколько фото листаются и стрелками с клавиатуры */
@@ -72,7 +72,7 @@
     cost.replaceChildren.apply(cost,[].map.call(price.childNodes,function(n){return n.cloneNode(true)}));
     /* рядом с ценой: «1 в наличии» или «Продано» */
     var badge=card.querySelector(".badge");
-    if(badge){var left=document.createElement("small");left.textContent=badge.textContent;cost.append(left)}
+    if(badge){var left=document.createElement("small");left.textContent=badge.textContent;cost.append(" ",left)}
     cost.className="cost"+(price.classList.contains("ask")?" ask":"");
     q(".what").textContent=card.dataset.about;q(".dim").textContent=card.dataset.size||"";
     q(".buy").href=card.dataset.buy;q(".buy span").textContent=card.dataset.cta;
@@ -106,6 +106,9 @@
     }catch(x){}
   }
   if(view&&view.showModal){
+    /* страницу обновили при открытом окне (телефон делает это сам после WhatsApp): убираем лишнюю запись,
+       иначе первое нажатие «назад» ничего не делало бы */
+    step();
     view.querySelector(".shots").addEventListener("scroll",function(){
       var at=current(this),b=view.querySelectorAll(".thumbs button")[at];
       if(b&&b.getAttribute("aria-current")!=="true")mark(this,at);
@@ -129,6 +132,8 @@
     });
     /* увеличенное фото на весь экран: пальцем его двигают, мышь ведёт за собой, нажатие закрывает */
     function enlarge(img,x,y){
+      /* окно уже закрывается: увеличенное фото осталось бы на экране без него */
+      if(!shown(view))return;
       var big=document.importNode(img,false),nw=+img.getAttribute("width"),nh=+img.getAttribute("height");
       var k=Math.max(innerWidth/nw,innerHeight/nh)*(innerWidth<=760?1.35:1.1),w=Math.round(nw*k),h=Math.round(nh*k);
       big.className="";big.sizes=w+"px";big.style.width=w+"px";big.style.height=h+"px";
