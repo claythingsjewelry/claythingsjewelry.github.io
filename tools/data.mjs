@@ -122,7 +122,7 @@ he:{
 export const PLACES=12;
 
 /* Изделия. img: обложка карточки на белом фоне, файл cover-имя делает tools/oblozhka.py.
-   pos у обложки нужен, только если шнурок уходит за край картинки: тогда в окне она заполняет весь квадрат.
+   Обложкам pos не нужен: изделие на них видно целиком и стоит по центру, размер у всех одинаковый.
    price: впишите цену, например "₪60"; пустая строка = "Цена по запросу".
    stock: 1 = "1 в наличии"; 0 = "Продано" (сообщение попросит похожее); без stock = без пометки.
    s: описание в окне изделия и для поисковиков. size: размер, например "3 × 4 см"; без него строка не показывается.
@@ -132,9 +132,9 @@ export const PLACES=12;
    по бокам размытый кадр, он задан у .whole в css.
    hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
-{img:"cover-klubnika",pos:"50% 60%",more:[{img:"03-klubnika-rozy",pos:"50% 60%"},{img:"14-klubnika-na-shee",pos:"60% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый малиновый шнурок, завязывается на бант · бусины",en:"Clay · adjustable raspberry cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע פטל שנקשר בפפיון · חרוזים"}},
+{img:"cover-klubnika",more:[{img:"03-klubnika-rozy",pos:"50% 60%"},{img:"14-klubnika-na-shee",pos:"60% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый малиновый шнурок, завязывается на бант · бусины",en:"Clay · adjustable raspberry cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע פטל שנקשר בפפיון · חרוזים"}},
 {img:"cover-yabloko",more:[{img:"02-yabloko-knigi",pos:"50% 65%"},{img:"07-yabloko-na-modeli",pos:"70% 50%"}],hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый коричневый шнурок, завязывается на бант · бусины",en:"Clay · adjustable brown cord that ties in a bow · beads",he:"חימר · שרוך חום מתכוונן שנקשר בפפיון · חרוזים"}},
-{img:"cover-pomidor",pos:"50% 60%",more:[{img:"04-pomidor-businy",pos:"50% 55%"},{img:"08-pomidor-na-modeli",pos:"30% 50%"}],hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый кремовый шнурок, завязывается на бант · бусины",en:"Clay · adjustable cream cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע שמנת שנקשר בפפיון · חרוזים"}},
+{img:"cover-pomidor",more:[{img:"04-pomidor-businy",pos:"50% 55%"},{img:"08-pomidor-na-modeli",pos:"30% 50%"}],hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый кремовый шнурок, завязывается на бант · бусины",en:"Clay · adjustable cream cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע שמנת שנקשר בפפיון · חרוזים"}},
 {img:"cover-ogorod",more:[{img:"05-tri-kulona",pos:"47% 50%"},{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"₪279",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}},
 /* Названия следующих изделий временные. */
 {img:"cover-bantik",more:[{img:"09-serdce-bantik",pos:"50% 50%"}],video:"bantik",price:"₪129",n:{ru:"Кулон «Бантик»",en:"Bow Pendant",he:"תליון פפיון"},s:{ru:"Белое сердце с бирюзовым краем и бантиком · бархатная лента",en:"White heart with a teal edge and a bow · velvet ribbon",he:"לב לבן עם שוליים בטורקיז ופפיון · סרט קטיפה"}},
