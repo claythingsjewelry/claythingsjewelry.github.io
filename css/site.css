@@ -274,6 +274,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .h-yabloko{--x:53%}
 .h-pomidor{--len:66px}
 .view .shots{height:33dvh}
+.hero h1{font-size:7.4vw}
 }
 /* телефон боком: кулоны слева, заголовок и кнопка рядом */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
