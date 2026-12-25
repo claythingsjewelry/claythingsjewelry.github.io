@@ -71,7 +71,7 @@ function card(p,l){
   const t=T[l],sold=p.stock===0;
   const badge=sold?t.sold:p.stock?t.stock:"";
   return `
-        <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l])}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
+        <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l].replaceAll(" ·","\u00a0·"))}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
           <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}${photo(p.img,p.pos,"")}</span>
 ${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l])}</template>\n`).join("")}          <h3>${esc(p.n[l])}</h3>
           <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>

@@ -39,7 +39,6 @@
       small.sizes="56px";small.loading="eager";small.alt="";b.type="button";b.setAttribute("aria-label",big.alt+", "+(i+1));b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
       b.addEventListener("click",function(){shots.scrollTo({left:big.offsetLeft-shots.firstChild.offsetLeft,behavior:calm?"auto":"smooth"})});
     });
-    shots.style.aspectRatio=photos[0].getAttribute("width")+"/"+photos[0].getAttribute("height");
     /* несколько фото листаются и стрелками с клавиатуры */
     shots.tabIndex=photos.length>1?0:-1;
     q("h2").textContent=name;

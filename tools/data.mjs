@@ -34,7 +34,7 @@ ru:{
   abP:"Я делаю каждое украшение небольшими сериями. Оттенки смешиваю вручную, поэтому точных повторов не бывает.",
   orT:"Чтобы заказать, просто напишите.",
   foot:"Личная мастерская украшений · Израиль",
-  alt1:"Кулон-клубника на красном замшевом шнурке",
+  alt1:"Кулон-клубника на малиновом замшевом шнурке",
   lg:"Язык",
   stock:"1 в наличии",
   waHi:"Здравствуйте! Хочу заказать:",
@@ -68,7 +68,7 @@ en:{
   abP:"I make every piece in small series. I mix the shades by hand, so no two are ever exactly alike.",
   orT:"To order, just send a message.",
   foot:"Personal jewelry studio · Israel",
-  alt1:"Strawberry pendant on a red suede cord",
+  alt1:"Strawberry pendant on a raspberry suede cord",
   lg:"Language",
   stock:"1 in stock",
   waHi:"Hi! I'd like to order:",
@@ -102,7 +102,7 @@ he:{
   abP:"כל תכשיט נעשה בכמויות קטנות, והגוונים מעורבבים ביד, כך שאין שני תכשיטים זהים.",
   orT:"כדי להזמין, פשוט שולחים הודעה.",
   foot:"סטודיו אישי לתכשיטים · ישראל",
-  alt1:"תליון תות על שרוך זמש אדום",
+  alt1:"תליון תות על שרוך זמש בצבע פטל",
   lg:"שפה",
   stock:"נשאר אחד",
   waHi:"שלום! אשמח להזמין:",
@@ -122,8 +122,8 @@ export const PLACES=12;
    more: другие фото того же изделия, их листают в окне; pos, какая часть фото видна.
    hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
-{img:"03-klubnika-rozy",more:[{img:"01-klubnika-na-modeli",pos:"25% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"40% 50%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый красный шнурок, завязывается на бант · бусины",en:"Clay · adjustable red cord that ties in a bow · beads",he:"חימר · שרוך אדום מתכוונן שנקשר בפפיון · חרוזים"}},
-{img:"02-yabloko-knigi",hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",pos:"50% 50%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
-{img:"04-pomidor-businy",hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",pos:"62% 50%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
-{img:"05-tri-kulona",more:[{img:"06-kollektsiya-knigi",pos:"50% 60%"}],price:"",pos:"50% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}}];
+{img:"03-klubnika-rozy",more:[{img:"01-klubnika-na-modeli",pos:"72% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"50% 60%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый малиновый шнурок, завязывается на бант · бусины",en:"Clay · adjustable raspberry cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע פטל שנקשר בפפיון · חרוזים"}},
+{img:"02-yabloko-knigi",more:[{img:"07-yabloko-na-modeli",pos:"70% 50%"}],hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",pos:"50% 65%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый коричневый шнурок, завязывается на бант · бусины",en:"Clay · adjustable brown cord that ties in a bow · beads",he:"חימר · שרוך חום מתכוונן שנקשר בפפיון · חרוזים"}},
+{img:"04-pomidor-businy",more:[{img:"08-pomidor-na-modeli",pos:"30% 50%"}],hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",pos:"50% 55%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый кремовый шнурок, завязывается на бант · бусины",en:"Clay · adjustable cream cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע שמנת שנקשר בפפיון · חרוזים"}},
+{img:"05-tri-kulona",more:[{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"",pos:"47% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}}];
 
