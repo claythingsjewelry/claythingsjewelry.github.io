@@ -112,12 +112,12 @@ he:{
 /* Изделия. price: впишите цену, например "₪60"; пустая строка = "Цена по запросу".
    stock: 1 = "1 в наличии"; 0 = "Продано" (сообщение попросит похожее); без stock = без пометки.
    s: описание в окне изделия и для поисковиков. size: размер, например "3 × 4 см"; без него строка не показывается.
+   more: другие фото того же изделия, их листают в окне (подпись к ним: alt1).
    hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
-{img:"03-klubnika-rozy",hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"40% 50%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый шнурок · бусины",en:"Clay · adjustable cord · beads",he:"חימר · שרוך מתכוונן · חרוזים"}},
+{img:"03-klubnika-rozy",more:["01-klubnika-na-modeli"],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"40% 50%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый красный шнурок, завязывается на бант · бусины",en:"Clay · adjustable red cord that ties in a bow · beads",he:"חימר · שרוך אדום מתכוונן שנקשר בפפיון · חרוזים"}},
 {img:"02-yabloko-knigi",hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",pos:"50% 50%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
 {img:"04-pomidor-businy",hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",pos:"62% 50%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый шнурок",en:"Clay · adjustable cord",he:"חימר · שרוך מתכוונן"}},
-{img:"01-klubnika-na-modeli",price:"₪119",pos:"25% 50%",n:{ru:"Чокер «Клубника»",en:"Strawberry Choker",he:"צ׳וקר תות"},s:{ru:"Глина · длинный красный шнурок на бант",en:"Clay · long red cord, ties in a bow",he:"חימר · שרוך אדום ארוך לקשירה"}},
-{img:"06-kollektsiya-knigi",price:"",pos:"50% 40%",n:{ru:"Набор «Ягодный»",en:"Berry Set",he:"סט ״פירות יער״"},s:{ru:"Глина · можно по одному или вместе",en:"Clay · one piece or all together",he:"חימר · תליון אחד או כולם יחד"}},
+{img:"06-kollektsiya-knigi",price:"",pos:"50% 60%",n:{ru:"Набор «Ягодный»",en:"Berry Set",he:"סט ״פירות יער״"},s:{ru:"Глина · можно по одному или вместе",en:"Clay · one piece or all together",he:"חימר · תליון אחד או כולם יחד"}},
 {img:"05-tri-kulona",price:"",pos:"50% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}}];
 

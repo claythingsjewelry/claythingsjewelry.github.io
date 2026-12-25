@@ -25,11 +25,23 @@
 
   /* окно изделия: крупное фото, описание и кнопка заказа */
   var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll(".item"));
+  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
   function show(card){
-    var q=function(c){return view.querySelector(c)},img=card.querySelector("img"),big=q(".big"),price=card.querySelector(".price"),cost=q(".cost");
-    ["srcset","width","height"].forEach(function(k){if(img.hasAttribute(k))big.setAttribute(k,img.getAttribute(k))});
-    big.sizes="(max-width:760px) 100vw, 520px";big.className="big "+img.className;big.src=img.getAttribute("src");
-    q("h2").textContent=card.querySelector("h3").textContent;
+    var q=function(c){return view.querySelector(c)},price=card.querySelector(".price"),cost=q(".cost"),name=card.querySelector("h3").textContent;
+    /* фото: главное и остальные из <template>; листаются пальцем или миниатюрами */
+    var shots=q(".shots"),thumbs=q(".thumbs"),photos=[card.querySelector("img")];
+    card.querySelectorAll("template").forEach(function(t){photos.push(t.content.querySelector("img"))});
+    shots.replaceChildren();thumbs.replaceChildren();
+    photos.forEach(function(img,i){
+      var big=document.importNode(img,false);
+      big.sizes="(max-width:760px) 100vw, 520px";big.loading="eager";big.alt=img.alt||name;shots.append(big);
+      if(photos.length<2)return;
+      var b=document.createElement("button"),small=document.importNode(img,false);
+      small.sizes="52px";small.loading="eager";small.alt="";b.type="button";b.setAttribute("aria-label",big.alt);b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
+      b.addEventListener("click",function(){shots.scrollTo({left:big.offsetLeft-shots.firstChild.offsetLeft,behavior:calm?"auto":"smooth"})});
+    });
+    shots.style.aspectRatio=photos[0].getAttribute("width")+"/"+photos[0].getAttribute("height");
+    q("h2").textContent=name;
     cost.replaceChildren.apply(cost,[].map.call(price.childNodes,function(n){return n.cloneNode(true)}));
     /* рядом с ценой: «1 в наличии» или «Продано» */
     var badge=card.querySelector(".badge");
@@ -39,10 +51,14 @@
     q(".buy").href=card.href;q(".buy span").textContent=card.dataset.cta;
     view.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
     document.documentElement.style.setProperty("--bar",innerWidth-document.documentElement.clientWidth+"px");
-    view.showModal();view.scrollTop=0;
+    view.showModal();view.scrollTop=0;shots.scrollLeft=0;
     try{history.pushState({view:1},"")}catch(x){}
   }
   if(view&&view.showModal){
+    view.querySelector(".shots").addEventListener("scroll",function(){
+      var at=Math.round(Math.abs(this.scrollLeft)/this.clientWidth);
+      [].forEach.call(view.querySelectorAll(".thumbs button"),function(b,i){b.setAttribute("aria-current",i===at)});
+    },{passive:true});
     /* кнопка «назад» на телефоне закрывает окно, а не уводит с сайта */
     addEventListener("popstate",function(){if(view.open)view.close()});
     view.addEventListener("close",function(){if(history.state&&history.state.view)history.back()});

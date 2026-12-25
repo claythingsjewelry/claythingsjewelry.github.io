@@ -27,7 +27,7 @@ const webpWidth=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[
     for(const l of LANGS)for(const k of ["n","s",...(p.hang?["h"]:[])])if(!p[k]?.[l])bad.push(`${p.img}: нет поля ${k}.${l}`);
     if(p.price&&!/^₪[\d,]+$/.test(p.price))bad.push(`${p.img}: цена «${p.price}», а нужно как "₪99"`);
     if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
-    for(const f of [p.img,p.img+"-480",p.img+"-800",...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
+    for(const f of [...[p.img,...(p.more||[])].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
     const pos=".pos-"+p.pos.replace(/%/g,"").replace(" ","-");
     if(!css.includes(pos+"{"))bad.push(`${p.img}: в css/site.css нет класса ${pos}`);
   }
@@ -60,20 +60,22 @@ function hanger(p,l){
 /* Цветок-подложка за кулоном. */
 const flower=p=>`<svg class="flower h-${p.hang}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00 10.00A10.56 10.56 0 0 1 70.00 15.36A10.56 10.56 0 0 1 84.64 30.00A10.56 10.56 0 0 1 90.00 50.00A10.56 10.56 0 0 1 84.64 70.00A10.56 10.56 0 0 1 70.00 84.64A10.56 10.56 0 0 1 50.00 90.00A10.56 10.56 0 0 1 30.00 84.64A10.56 10.56 0 0 1 15.36 70.00A10.56 10.56 0 0 1 10.00 50.00A10.56 10.56 0 0 1 15.36 30.00A10.56 10.56 0 0 1 30.00 15.36A10.56 10.56 0 0 1 50.00 10.00Z"/></svg>`;
 
+const photo=(n,pos,alt)=>{const[w,h]=webpWidth(n);return`<img class="pos-${pos}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
+
 /* Карточка: открывает окно с крупным фото (js/site.js). Без скриптов ведёт сразу в WhatsApp. */
 function card(p,l){
-  const t=T[l],sold=p.stock===0,[w,h]=webpWidth(p.img),pos=p.pos.replace(/%/g,"").replace(" ","-");
+  const t=T[l],sold=p.stock===0,pos=p.pos.replace(/%/g,"").replace(" ","-");
   const badge=sold?t.sold:p.stock?t.stock:"";
   return `
         <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l])}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
-          <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}<img class="pos-${pos}" src="/img/${p.img}.webp" srcset="${srcset(p.img)}" sizes="${cardSizes}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span>
-          <h3>${esc(p.n[l])}</h3>
+          <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}${photo(p.img,pos,"")}</span>
+${(p.more||[]).map(m=>`          <template>${photo(m,"25-50",t.alt1)}</template>\n`).join("")}          <h3>${esc(p.n[l])}</h3>
           <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>
         </a>`;
 }
 
 function jsonld(l){
-  const products=P.filter(p=>p.price).map(p=>({"@type":"Product",name:p.n[l],description:p.s[l],image:`${SITE}/img/${p.img}.webp`,brand:{"@id":SITE+"/#org"},
+  const products=P.filter(p=>p.price).map(p=>({"@type":"Product",name:p.n[l],description:p.s[l],image:[p.img,...(p.more||[])].map(n=>`${SITE}/img/${n}.webp`),brand:{"@id":SITE+"/#org"},
     offers:{"@type":"Offer",price:p.price.replace(/[^\d.]/g,""),priceCurrency:"ILS",...(p.stock===undefined?{}:{availability:"https://schema.org/"+(p.stock===0?"SoldOut":"InStock")}),url:SITE+PATH[l],seller:{"@id":SITE+"/#org"}}}));
   return JSON.stringify({"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":SITE+"/#org",name:"Clay Things",url:SITE+"/",logo:SITE+"/apple-touch-icon.png",sameAs:[IG,LINKS.facebook]},

@@ -94,7 +94,7 @@ header .logo{line-height:44px}
 #collection{background:var(--sun);--up:var(--pink)}
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:clamp(28px,4vw,52px)}
 .head p{font-size:1.125rem;text-wrap:balance}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
 .item{--c:var(--pink);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:var(--c);border-radius:34px;padding:12px 12px 22px;transition:transform .35s var(--spring)}
 .item:nth-child(6n+2){--c:var(--lime)}
 .item:nth-child(6n+3){--c:var(--sky)}
@@ -106,7 +106,11 @@ header .logo{line-height:44px}
 .item:nth-child(even):hover{transform:rotate(1.6deg) scale(1.02)}
 }
 .item:active,.item:nth-child(even):active{transform:scale(.95)}
-.ph{display:block;position:relative;flex:none;width:100%;aspect-ratio:1}
+/* по три в ряд; если в последнем ряду две карточки, они шире, если одна, она по центру */
+.item{grid-column:span 2}
+.item:nth-child(3n+1):nth-last-child(2),.item:nth-child(3n+2):last-child{grid-column:span 3;--photo:3/2}
+.item:nth-child(3n+1):last-child{grid-column:3/span 2}
+.ph{display:block;position:relative;flex:none;width:100%;aspect-ratio:var(--photo,1)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px}
 .badge,.price{white-space:nowrap}
 .badge{position:absolute;z-index:1;inset-block-start:10px;inset-inline-start:10px;background:var(--cream);border-radius:99px;padding:5px 12px;font-size:0.875rem;font-weight:700;line-height:1.3;rotate:-5deg}
@@ -148,7 +152,15 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}}
 @keyframes dim{from{opacity:0}}
 .sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 36px;align-items:center;padding:16px;padding-inline-end:36px}
-.big{width:100%;height:auto;max-height:calc(100dvh - 80px);object-fit:cover;border-radius:20px;background:#4a0a2214}
+.gallery{position:relative}
+.shots{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;max-height:calc(100dvh - 80px);border-radius:20px;background:#4a0a2214}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+/* слева внизу: там миниатюры не закрывают само украшение */
+.thumbs{position:absolute;left:12px;bottom:12px;display:flex;gap:10px}
+.thumbs button{width:52px;height:52px;padding:0;border:3px solid var(--cream);border-radius:16px;overflow:hidden;background:none;cursor:pointer;box-shadow:0 2px 8px #4a0a2259;transition:transform .2s var(--spring)}
+.thumbs button[aria-current=true]{border-color:var(--ink);transform:scale(1.08)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
 .info h2{font-size:clamp(1.75rem,3.2vw,2.5rem);padding-inline-end:44px}
 .cost{font-weight:900;font-size:1.875rem;line-height:1.2;margin-top:12px}
 .cost small{margin-inline-start:12px;font-size:1.0625rem;font-weight:500}
@@ -190,6 +202,8 @@ html{scroll-padding-top:60px}
 .head{gap:10px}
 .head p{font-size:1.0625rem}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.item.item.item{grid-column:auto;--photo:1}
+.item.item.item:nth-child(odd):last-child{grid-column:1/-1;--photo:3/2}
 .item{border-radius:26px;padding:8px 8px 16px}
 .ph img{border-radius:18px}
 .badge{font-size:.8125rem;padding:4px 10px;inset-block-start:7px;inset-inline-start:7px}
@@ -203,7 +217,7 @@ section{padding-block:72px 60px}
 .view{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - 40px);border-radius:26px 26px 0 0}
 @keyframes rise{from{transform:translateY(100%)}}
 .sheet{grid-template-columns:minmax(0,1fr);padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
-.big{height:min(41dvh,calc(100vw - 20px));border-radius:18px}
+.shots{aspect-ratio:auto!important;height:min(41dvh,calc(100vw - 20px));border-radius:18px}
 .info{padding:16px 10px 0}
 .info h2{font-size:1.75rem;padding:0}
 .cost{font-size:1.5rem;margin-top:8px}
@@ -233,7 +247,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .h-klubnika.hanger,.h-klubnika.flower{--size:min(40vw,var(--h)*.29)}
 .h-yabloko{--x:53%}
 .h-pomidor{--len:66px}
-.view .big{height:33dvh}
+.view .shots{height:33dvh}
 }
 /* телефон боком: кулоны слева, заголовок и кнопка рядом */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
@@ -249,8 +263,8 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .cord{-webkit-mask-image:linear-gradient(#0000 44px,#000 64px);mask-image:linear-gradient(#0000 44px,#000 64px)}
 }
 /* в браузере включён очень крупный текст */
-@media(max-width:19em){li{font-size:1rem}.grid{grid-template-columns:minmax(0,1fr)}.langs a{padding-inline:5px}}
-@media(min-width:761px) and (max-width:36em){.split,.order-grid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.write{width:44px;padding:0}.write span{display:none}}
+@media(max-width:19em){.item.item.item{grid-column:1/-1!important}li{font-size:1rem}.grid{grid-template-columns:minmax(0,1fr)}.langs a{padding-inline:5px}}
+@media(min-width:761px) and (max-width:36em){.split,.order-grid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item.item.item{grid-column:auto;--photo:1}.item.item.item:nth-child(odd):last-child{grid-column:1/-1;--photo:3/2}.write{width:44px;padding:0}.write span{display:none}}
 /* скрипты выключены */
 @media(scripting:none){header,header.over{position:absolute;inset-inline:0;background:none}.wait .hanger{animation-delay:0s}}
 /* режим высокой контрастности: формы видны по контуру */
@@ -262,4 +276,4 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .pos-50-50{object-position:50% 50%}
 .pos-62-50{object-position:62% 50%}
 .pos-25-50{object-position:25% 50%}
-.pos-50-40{object-position:50% 40%}
+.pos-50-60{object-position:50% 60%}
