@@ -21,7 +21,7 @@ const v=createHash("sha256").update(["css/site.css","js/lang.js","js/site.js"].m
 
 const chat=msg=>LINKS.whatsapp?LINKS.whatsapp+(msg?"?text="+encodeURIComponent(msg):""):LINKS.instagram;
 /* "40% 50%" превращается в класс pos-40-50: встроенные стили запрещены политикой безопасности. */
-const posClass=pos=>"pos-"+pos.replaceAll("%","").replace(" ","-");
+const posClass=(pos="50% 50%")=>"pos-"+pos.replaceAll("%","").replace(" ","-");
 const webpSize=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[["VP8 ",26,0x3fff],["VP8X",24,0xffffff]])if(b.toString("latin1",12,16)===id)return id==="VP8 "?[b.readUInt16LE(at)&mask,b.readUInt16LE(at+2)&mask]:[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1];throw Error("webp: "+n)};
 /* Проверка перед сборкой: опечатка в data.mjs останавливает её с понятным сообщением. */
 {
@@ -33,12 +33,12 @@ const webpSize=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[[
     if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
     for(const f of [...[p.img,...(p.more||[]).map(m=>m.img)].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
     if(p.video)for(const x of ["mp4","webp"])if(!existsSync(file(`video/${p.video}.${x}`)))bad.push(`нет файла video/${p.video}.${x}`);
-    for(const {img,pos} of [p,...(p.more||[])])if(!css.includes(`.${posClass(pos||"")}{`))bad.push(`${img}: в css/site.css нет класса .${posClass(pos||"")}`);
+    for(const {img,pos} of [p,...(p.more||[])])if(!css.includes(`.${posClass(pos)}{`))bad.push(`${img}: в css/site.css нет класса .${posClass(pos)}`);
   }
   if(bad.length){console.error("Сборка остановлена:\n- "+bad.join("\n- "));process.exit(1)}
 }
 const srcset=n=>`/img/${n}-480.webp 480w, /img/${n}-800.webp 800w, /img/${n}.webp ${webpSize(n)[0]}w`;
-const aboutSizes="(max-width:760px) 135vw, 800px",cardSizes="(max-width:760px) 41vw, 332px";
+const aboutSizes="(max-width:760px) 300px, 560px",cardSizes="(max-width:760px) 41vw, 332px";
 
 const order=(p,l)=>{const t=T[l];return esc(chat(p.stock===0?`${t.waSim} ${p.n[l]}`:`${t.waHi} ${p.n[l]}${p.price?" — "+p.price:""}. ${p.price?t.waQ:t.waP}`))};
 
@@ -65,7 +65,7 @@ function hanger(p,l){
 const FLOWER="M50 10A10.56 10.56 0 0 1 70 15.36A10.56 10.56 0 0 1 84.64 30A10.56 10.56 0 0 1 90 50A10.56 10.56 0 0 1 84.64 70A10.56 10.56 0 0 1 70 84.64A10.56 10.56 0 0 1 50 90A10.56 10.56 0 0 1 30 84.64A10.56 10.56 0 0 1 15.36 70A10.56 10.56 0 0 1 10 50A10.56 10.56 0 0 1 15.36 30A10.56 10.56 0 0 1 30 15.36A10.56 10.56 0 0 1 50 10Z";
 const flower=p=>`<svg class="flower h-${p.hang}" viewBox="0 0 100 100" aria-hidden="true"><path d="${FLOWER}"/></svg>`;
 
-const photo=(n,pos,alt)=>{const[w,h]=webpSize(n);return`<img class="${posClass(pos)}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
+const photo=(n,pos,alt)=>{const[w,h]=webpSize(n);return`<img class="${n.startsWith("cover-")&&!pos?"cover":posClass(pos)}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
 
 /* Видео грузится, только когда его открыли в окне изделия. */
 const video=(n,label)=>`<video src="/video/${n}.mp4" poster="/video/${n}.webp" aria-label="${esc(label)}" preload="none" muted loop playsinline></video>`;
@@ -86,7 +86,7 @@ ${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l])}</templat
    Экранный диктор читает «Скоро» один раз, а не на каждой такой карточке. */
 const soon=(t,again)=>`
         <div class="item soon"${again?' aria-hidden="true"':""}>
-          <span class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="petals" transform="translate(12 16) scale(.76)" d="${FLOWER}"/><path class="string" d="M39 0C39 19 44 38 50 45C56 38 61 19 61 0"/><circle class="ring" cx="50" cy="48.6" r="3.6"/></svg></span>
+          <span class="ph"><svg viewBox="0 0 100 133" aria-hidden="true"><path class="petals" transform="translate(9 39) scale(.82)" d="${FLOWER}"/><path class="string" d="M39 0C39 32 44 64 50 74C56 64 61 32 61 0"/><circle class="ring" cx="50" cy="77.6" r="3.6"/></svg></span>
           <h3>${esc(t.soon)}</h3>
         </div>`;
 
@@ -104,7 +104,7 @@ for(const l of LANGS){
   const t=T[l];
   const vars={lang:l,dir:l==="he"?"rtl":"ltr",v,title:esc(t.title),desc:esc(t.desc),url:SITE+PATH[l],locale:LOCALE[l],
     alternates:[...LANGS.map(x=>[x,PATH[x]]),["x-default","/"]].map(([x,p])=>`<link rel="alternate" hreflang="${x}" href="${SITE}${p}">`).join("\n"),
-    jsonld:jsonld(l),aboutSet:srcset("01-klubnika-na-modeli"),aboutSizes,
+    jsonld:jsonld(l),aboutSet:srcset("15-klubnika-v-cvetke"),aboutSizes,
     fonts:`<link rel="preload" as="font" type="font/woff2" href="/fonts/${FONT[l]}.woff2" crossorigin>`,
     langs:langLinks(l,SHORT),icon:ICON,go:GO,
     wa:esc(chat("")),waGift:esc(chat(t.gMsg)),ig:IG,fb:esc(LINKS.facebook),
