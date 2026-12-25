@@ -170,12 +170,15 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 36px;align-items:center;padding:16px;padding-inline-end:36px}
 .shots{position:relative;aspect-ratio:1;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;max-height:calc(100dvh - 148px);border-radius:20px;background:#4a0a2214}
 .shots::-webkit-scrollbar{display:none}
+/* миниатюра видео: значок «играть», а пока видео идёт, «пауза» */
+.thumbs svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;padding:6px;border-radius:99px;background:var(--cream);fill:var(--ink)}
+.thumbs .playing svg path:first-child,.thumbs button:not(.playing) svg path:last-child{display:none}
 .shots:focus-visible{outline-offset:-6px;border-radius:20px}
-.shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.shots :is(img,video){display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
 .thumbs{display:flex;gap:10px;padding-top:12px}
 .thumbs:empty{display:none}
-.thumbs button{width:56px;height:56px;padding:0;border:3px solid #0000;border-radius:16px;overflow:hidden;background:none;cursor:pointer;transition:transform .18s var(--spring),border-color .2s}
+.thumbs button{position:relative;width:56px;height:56px;padding:0;border:3px solid #0000;border-radius:16px;overflow:hidden;background:none;cursor:pointer;transition:transform .18s var(--spring),border-color .2s}
 @media(hover:hover){.thumbs button:hover{border-color:#4a0a2259}}
 .thumbs button:active{transform:scale(.92)}
 .thumbs button[aria-current=true]{border-color:var(--ink)}
@@ -302,6 +305,8 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger,.wait .hanger,.flower,.view[open],.view[open]::backdrop{animation:none}.item,.more,.write,.msgr a,.x,.thumbs button,header{transition:none}}
 
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
+.pos-50-50{object-position:50% 50%}
+.pos-50-90{object-position:50% 90%}
 .pos-50-60{object-position:50% 60%}
 .pos-50-65{object-position:50% 65%}
 .pos-50-55{object-position:50% 55%}

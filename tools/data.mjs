@@ -20,6 +20,7 @@ ru:{
   ask:"Узнать цену в WhatsApp",
   sim:"Хочу похожее",
   soon:"Скоро",
+  vid:"видео",
   close:"Закрыть",
   size:"Размер",
   pay:"Оплата: наличные, перевод или Bit",
@@ -54,6 +55,7 @@ en:{
   ask:"Ask the price on WhatsApp",
   sim:"I want one like this",
   soon:"Coming soon",
+  vid:"video",
   close:"Close",
   size:"Size",
   pay:"Payment: cash, bank transfer or Bit",
@@ -88,6 +90,7 @@ he:{
   ask:"לבירור המחיר בוואטסאפ",
   sim:"אשמח לתכשיט דומה",
   soon:"בקרוב",
+  vid:"סרטון",
   close:"סגירה",
   size:"מידות",
   pay:"תשלום: מזומן, העברה בנקאית או ביט",
@@ -120,10 +123,14 @@ export const PLACES=12;
    stock: 1 = "1 в наличии"; 0 = "Продано" (сообщение попросит похожее); без stock = без пометки.
    s: описание в окне изделия и для поисковиков. size: размер, например "3 × 4 см"; без него строка не показывается.
    more: другие фото того же изделия, их листают в окне; pos, какая часть фото видна.
+   video: короткое видео без звука, файлы video/имя.mp4 и первый кадр video/имя.webp; в окне оно стоит после фото.
    hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
 {img:"03-klubnika-rozy",more:[{img:"01-klubnika-na-modeli",pos:"72% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",pos:"50% 60%",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Глина · регулируемый малиновый шнурок, завязывается на бант · бусины",en:"Clay · adjustable raspberry cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע פטל שנקשר בפפיון · חרוזים"}},
 {img:"02-yabloko-knigi",more:[{img:"07-yabloko-na-modeli",pos:"70% 50%"}],hang:"yabloko",h:{ru:"Яблоко",en:"Apple",he:"תפוח"},stock:1,price:"₪109",pos:"50% 65%",n:{ru:"Кулон «Яблоко»",en:"Apple Pendant",he:"תליון תפוח"},s:{ru:"Глина · регулируемый коричневый шнурок, завязывается на бант · бусины",en:"Clay · adjustable brown cord that ties in a bow · beads",he:"חימר · שרוך חום מתכוונן שנקשר בפפיון · חרוזים"}},
 {img:"04-pomidor-businy",more:[{img:"08-pomidor-na-modeli",pos:"30% 50%"}],hang:"pomidor",h:{ru:"Помидор",en:"Tomato",he:"עגבנייה"},stock:1,price:"₪99",pos:"50% 55%",n:{ru:"Кулон «Помидор»",en:"Tomato Pendant",he:"תליון עגבנייה"},s:{ru:"Глина · регулируемый кремовый шнурок, завязывается на бант · бусины",en:"Clay · adjustable cream cord that ties in a bow · beads",he:"חימר · שרוך מתכוונן בצבע שמנת שנקשר בפפיון · חרוזים"}},
-{img:"05-tri-kulona",more:[{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"",pos:"47% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}}];
-
+{img:"05-tri-kulona",more:[{img:"06-kollektsiya-knigi",pos:"50% 75%"}],price:"",pos:"47% 50%",n:{ru:"Набор «Огород»",en:"Garden Trio",he:"סט ״גינה״"},s:{ru:"Глина · яблоко, помидор, клубника",en:"Clay · apple, tomato, strawberry",he:"חימר · תפוח, עגבנייה, תות"}},
+/* Названия трёх следующих изделий временные. */
+{img:"09-serdce-bantik",video:"bantik",price:"",pos:"50% 50%",n:{ru:"Кулон «Бантик»",en:"Bow Pendant",he:"תליון פפיון"},s:{ru:"Белое сердце с бирюзовым краем и бантиком · бархатная лента",en:"White heart with a teal edge and a bow · velvet ribbon",he:"לב לבן עם שוליים בטורקיז ופפיון · סרט קטיפה"}},
+{img:"10-serdce-vetochka",more:[{img:"11-serdce-vetochka-kamen",pos:"50% 50%"}],video:"vetochka",price:"",pos:"50% 50%",n:{ru:"Кулон «Земляника»",en:"Wild Strawberry Pendant",he:"תליון תות בר"},s:{ru:"Розовое сердце с красным краем и веточкой земляники · белая кружевная лента",en:"Pink heart with a red edge and a wild strawberry sprig · white lace ribbon",he:"לב ורוד עם שוליים אדומים וענף תות בר · סרט תחרה לבן"}},
+{img:"12-brelok-granat",video:"granat",price:"",pos:"50% 90%",n:{ru:"Брелок «Гранат»",en:"Pomegranate Keychain",he:"מחזיק מפתחות רימון"},s:{ru:"Маленький гранат · бусины · бордовая лента · кольцо для ключей",en:"Small pomegranate · beads · burgundy ribbon · key ring",he:"רימון קטן · חרוזים · סרט בורדו · טבעת למפתחות"}}];

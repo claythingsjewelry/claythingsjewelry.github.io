@@ -25,18 +25,29 @@
 
   /* окно изделия: крупное фото, описание и кнопка заказа */
   var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll("a.item"));
+  var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
+  function toggle(film){if(film.paused){var p=film.play();if(p)p.catch(function(){})}else film.pause()}
   function show(card){
     var q=function(c){return view.querySelector(c)},price=card.querySelector(".price"),cost=q(".cost"),name=card.querySelector("h3").textContent;
     /* фото: главное и остальные из <template>; листаются пальцем или миниатюрами */
     var shots=q(".shots"),thumbs=q(".thumbs"),photos=[card.querySelector("img")];
-    card.querySelectorAll("template").forEach(function(t){photos.push(t.content.querySelector("img"))});
+    card.querySelectorAll("template").forEach(function(t){photos.push(t.content.firstElementChild)});
     shots.replaceChildren();thumbs.replaceChildren();
     photos.forEach(function(img,i){
-      var big=document.importNode(img,false);
-      big.sizes="(max-width:760px) 100vw, 520px";big.loading="eager";big.alt=img.alt||name;shots.append(big);
+      var big=document.importNode(img,false),film=img.tagName==="VIDEO";
+      if(film)big.muted=true;else{big.sizes="(max-width:760px) 100vw, 520px";big.loading="eager";big.alt=img.alt||name}
+      shots.append(big);
       if(photos.length<2)return;
-      var b=document.createElement("button"),small=document.importNode(img,false);
-      small.sizes="56px";small.loading="eager";small.alt="";b.type="button";b.setAttribute("aria-label",big.alt+", "+(i+1));b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
+      var b=document.createElement("button"),small=film?new Image():document.importNode(img,false);
+      if(film)small.src=img.poster;else{small.sizes="56px";small.loading="eager"}
+      small.alt="";b.type="button";b.setAttribute("aria-label",film?big.getAttribute("aria-label"):big.alt+", "+(i+1));b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
+      if(film){
+        b.insertAdjacentHTML("beforeend",PLAY);
+        ["play","pause"].forEach(function(n){big.addEventListener(n,function(){b.classList.toggle("playing",!big.paused)})});
+        /* второе нажатие ставит на паузу и снова запускает */
+        b.addEventListener("click",function(){if(b.getAttribute("aria-current")==="true")toggle(big)});
+        big.addEventListener("click",function(){toggle(big)});
+      }
       b.addEventListener("click",function(){shots.scrollTo({left:big.offsetLeft-shots.firstChild.offsetLeft,behavior:calm?"auto":"smooth"})});
     });
     /* несколько фото листаются и стрелками с клавиатуры */
@@ -56,12 +67,17 @@
   }
   if(view&&view.showModal){
     view.querySelector(".shots").addEventListener("scroll",function(){
-      var at=Math.round(Math.abs(this.scrollLeft)/this.clientWidth);
-      [].forEach.call(view.querySelectorAll(".thumbs button"),function(b,i){b.setAttribute("aria-current",i===at)});
+      var shots=this,at=Math.round(Math.abs(this.scrollLeft)/this.clientWidth);
+      [].forEach.call(view.querySelectorAll(".thumbs button"),function(b,i){if(b.getAttribute("aria-current")===String(i===at))return;
+        b.setAttribute("aria-current",i===at);
+        /* видео играет, только пока его видно */
+        var film=shots.children[i];
+        if(film.tagName==="VIDEO"&&(i===at?!calm&&film.paused:!film.paused))toggle(film);
+      });
     },{passive:true});
     /* кнопка «назад» на телефоне закрывает окно, а не уводит с сайта */
     addEventListener("popstate",function(){if(view.open)view.close()});
-    view.addEventListener("close",function(){if(history.state&&history.state.view)history.back()});
+    view.addEventListener("close",function(){view.querySelectorAll("video").forEach(function(f){f.pause()});if(history.state&&history.state.view)history.back()});
     view.addEventListener("click",function(e){if(e.target===view||e.target.closest(".x"))view.close()});
     cards.concat([].slice.call(hero.querySelectorAll(".hanger"))).forEach(function(a){
       a.setAttribute("role","button");a.setAttribute("aria-haspopup","dialog");

@@ -32,6 +32,7 @@ const webpSize=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[[
     if(p.price&&!/^₪[\d,]+$/.test(p.price))bad.push(`${p.img}: цена «${p.price}», а нужно как "₪99"`);
     if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
     for(const f of [...[p.img,...(p.more||[]).map(m=>m.img)].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
+    if(p.video)for(const x of ["mp4","webp"])if(!existsSync(file(`video/${p.video}.${x}`)))bad.push(`нет файла video/${p.video}.${x}`);
     for(const {img,pos} of [p,...(p.more||[])])if(!css.includes(`.${posClass(pos||"")}{`))bad.push(`${img}: в css/site.css нет класса .${posClass(pos||"")}`);
   }
   if(bad.length){console.error("Сборка остановлена:\n- "+bad.join("\n- "));process.exit(1)}
@@ -66,6 +67,9 @@ const flower=p=>`<svg class="flower h-${p.hang}" viewBox="0 0 100 100" aria-hidd
 
 const photo=(n,pos,alt)=>{const[w,h]=webpSize(n);return`<img class="${posClass(pos)}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
 
+/* Видео грузится, только когда его открыли в окне изделия. */
+const video=(n,label)=>`<video src="/video/${n}.mp4" poster="/video/${n}.webp" aria-label="${esc(label)}" preload="none" muted loop playsinline></video>`;
+
 /* Карточка: открывает окно с крупным фото (js/site.js). Без скриптов ведёт сразу в WhatsApp. */
 function card(p,l){
   const t=T[l],sold=p.stock===0;
@@ -73,7 +77,7 @@ function card(p,l){
   return `
         <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l].replaceAll(" ·","\u00a0·"))}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
           <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}${photo(p.img,p.pos,"")}</span>
-${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l])}</template>\n`).join("")}          <h3>${esc(p.n[l])}</h3>
+${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l])}</template>\n`).join("")}${p.video?`          <template>${video(p.video,`${p.n[l]}, ${t.vid}`)}</template>\n`:""}          <h3>${esc(p.n[l])}</h3>
           <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>
         </a>`;
 }
