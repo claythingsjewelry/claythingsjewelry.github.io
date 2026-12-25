@@ -33,6 +33,7 @@ const webpSize=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[[
     if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
     for(const f of [...[p.img,...(p.more||[]).map(m=>m.img)].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang,"ten-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
     if(p.video)for(const x of ["mp4","webp"])if(!existsSync(file(`video/${p.video}.${x}`)))bad.push(`нет файла video/${p.video}.${x}`);
+    for(const {fon} of p.more||[])if(fon&&!(css.includes(`.fon-${fon}{`)&&existsSync(file(`img/fon-${fon}.webp`))))bad.push(`нет img/fon-${fon}.webp или класса .fon-${fon} в css/site.css`);
     for(const {img,pos} of [p,...(p.more||[])])if(!css.includes(`.${posClass(pos)}{`))bad.push(`${img}: в css/site.css нет класса .${posClass(pos)}`);
   }
   if(bad.length){console.error("Сборка остановлена:\n- "+bad.join("\n- "));process.exit(1)}
@@ -65,7 +66,7 @@ function hanger(p,l){
 const FLOWER="M50 10A10.56 10.56 0 0 1 70 15.36A10.56 10.56 0 0 1 84.64 30A10.56 10.56 0 0 1 90 50A10.56 10.56 0 0 1 84.64 70A10.56 10.56 0 0 1 70 84.64A10.56 10.56 0 0 1 50 90A10.56 10.56 0 0 1 30 84.64A10.56 10.56 0 0 1 15.36 70A10.56 10.56 0 0 1 10 50A10.56 10.56 0 0 1 15.36 30A10.56 10.56 0 0 1 30 15.36A10.56 10.56 0 0 1 50 10Z";
 const flower=p=>`<svg class="flower h-${p.hang}" viewBox="0 0 100 100" aria-hidden="true"><path d="${FLOWER}"/></svg>`;
 
-const photo=(n,pos,alt)=>{const[w,h]=webpSize(n);return`<img class="${n.startsWith("cover-")&&!pos?"cover":posClass(pos)}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
+const photo=(n,pos,alt,fon)=>{const[w,h]=webpSize(n);return`<img class="${fon?`whole fon-${fon}`:n.startsWith("cover-")&&!pos?"cover":posClass(pos)}" src="/img/${n}.webp" srcset="${srcset(n)}" sizes="${cardSizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
 
 /* Видео грузится, только когда его открыли в окне изделия. */
 const video=(n,label,whole)=>`<video${whole?` class="whole"`:""} src="/video/${n}.mp4" poster="/video/${n}.webp" aria-label="${esc(label)}" preload="none" muted loop playsinline></video>`;
@@ -77,7 +78,7 @@ function card(p,l){
   return `
         <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l].replaceAll(" ·","\u00a0·"))}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
           <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}${photo(p.img,p.pos,"")}</span>
-${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l])}</template>\n`).join("")}${p.video?`          <template>${video(p.video,`${p.n[l]}, ${t.vid}`,p.whole)}</template>\n`:""}          <h3>${esc(p.n[l])}</h3>
+${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l],m.fon)}</template>\n`).join("")}${p.video?`          <template>${video(p.video,`${p.n[l]}, ${t.vid}`,p.whole)}</template>\n`:""}          <h3>${esc(p.n[l])}</h3>
           <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>
         </a>`;
 }

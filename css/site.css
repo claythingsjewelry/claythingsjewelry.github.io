@@ -201,6 +201,8 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .view .cover{object-fit:contain;background:#fff}
 /* вытянутое изделие в видео тоже видно целиком (поле whole), по бокам размытый кадр того же видео */
 .shots .whole{object-fit:contain;background:url(/video/granat-fon.webp) center/cover}
+.shots .fon-brelok-limon{background-image:url(/img/fon-brelok-limon.webp)}
+.shots .fon-cvetok{background-image:url(/img/fon-cvetok.webp)}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
 .thumbs{display:flex;gap:10px;padding-top:12px}
 .thumbs:empty{display:none}
@@ -334,12 +336,13 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
 .pos-50-50{object-position:50% 50%}
 .pos-50-83{object-position:50% 83%}
-.pos-60-50{object-position:60% 50%}
 .pos-50-60{object-position:50% 60%}
 .pos-50-65{object-position:50% 65%}
 .pos-50-55{object-position:50% 55%}
 .pos-47-50{object-position:47% 50%}
 
-.pos-70-50{object-position:70% 50%}
-.pos-30-50{object-position:30% 50%}
+.pos-73-70{object-position:73% 70%}
+.pos-70-70{object-position:70% 70%}
+.pos-26-70{object-position:26% 70%}
+.pos-30-45{object-position:30% 45%}
 .pos-50-75{object-position:50% 75%}
