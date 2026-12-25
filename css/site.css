@@ -5,7 +5,7 @@
 
 /* Цвета взяты у самих кулонов: клубника, яблоко, помидор, листик. */
 :root{color-scheme:light;
---pink:#ff9ccb;--sun:#ffd23f;--sky:#8fdcff;--lime:#c0ec6b;--lilac:#d5b8ff;--peach:#ffb07c;
+--pink:#ff9ccb;--sun:#ffd23f;--sky:#8fdcff;--lime:#c0ec6b;--lilac:#d5b8ff;--peach:#ffb07c;--mint:#5fdcc0;
 --ink:#4a0a22;--cream:#fff8ea;
 --spring:cubic-bezier(.3,1.7,.5,1)}
 *{box-sizing:border-box;min-width:0}
@@ -101,7 +101,7 @@ header .logo{line-height:44px}
 .item:nth-child(6n+2){--c:var(--lime)}
 .item:nth-child(6n+3){--c:var(--sky)}
 .item:nth-child(6n+4){--c:var(--peach)}
-.item:nth-child(6n+5){--c:var(--cream)}
+.item:nth-child(6n+5){--c:var(--mint)}
 .item:nth-child(6n){--c:var(--lilac)}
 @media(hover:hover){
 a.item:hover{transform:rotate(-1.6deg) scale(1.02)}
@@ -130,7 +130,6 @@ a.item{cursor:pointer}
 .soon .ph{border-radius:22px;overflow:hidden;background:#ffffff8c}
 .soon svg{display:block;width:100%;height:100%}
 .soon .petals{fill:var(--c)}
-.soon:nth-child(6n+5) .petals{fill:#f7e2b0}
 .soon .string,.soon .ring{fill:none;stroke:var(--ink);stroke-width:1.6}
 .item.soon h3{margin-block:auto;padding-top:10px}
 
@@ -140,8 +139,11 @@ a.item{cursor:pointer}
 /* о мастерской */
 #about{background:var(--pink);--up:var(--sun)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
-.split figure{aspect-ratio:1;-webkit-mask:url(/img/flower.svg) center/contain no-repeat;mask:url(/img/flower.svg) center/contain no-repeat}
-.split figure img{width:100%;height:100%;object-fit:cover}
+/* фото в цветке с жёлтыми лепестками, как у кулонов на первом экране */
+.split figure{position:relative;aspect-ratio:1}
+.split figure::before{content:"";position:absolute;inset:-6%;background:var(--sun)}
+.split figure::before,.split figure img{-webkit-mask:url(/img/flower.svg) center/contain no-repeat;mask:url(/img/flower.svg) center/contain no-repeat}
+.split figure img{position:relative;width:100%;height:100%;object-fit:cover}
 .split h2,.order-grid h2{font-size:min(clamp(2.375rem,4vw,3.125rem),11.9vw)}
 .split h2{margin-bottom:22px}
 .split p{max-width:26em;text-wrap:balance;font-size:1.1875rem}
@@ -151,6 +153,11 @@ a.item{cursor:pointer}
 .order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,80px);align-items:center}
 .terms{list-style:none;padding:0;margin:22px 0 24px;font-size:1.125rem}
 .terms li{text-wrap:pretty}
+.steps{list-style:none;counter-reset:n;display:grid;gap:18px;padding:0;margin:26px 0 0;font-size:1.1875rem;line-height:1.4}
+.steps li{counter-increment:n;display:flex;align-items:center;gap:16px;text-wrap:pretty}
+.steps li::before{content:counter(n);flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sun);font-weight:900;font-size:1.375rem;line-height:1}
+.steps li:nth-child(2)::before{background:var(--lime)}
+.steps li:nth-child(3)::before{background:var(--pink)}
 .msgr{display:grid;gap:18px}
 .msgr a{display:flex;align-items:center;gap:16px;padding:18px 26px;font-size:min(1.5rem,7.6vw);font-weight:900;line-height:1.2;background:var(--c)}
 .msgr a:nth-child(1){--c:var(--lime)}
@@ -207,7 +214,7 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .nf h1{font-size:clamp(1.75rem,5vw,2.75rem)}
 .nf nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:14px}
 
-@media(max-width:940px){.more{font-size:1.0625rem;padding:13px 18px}.item h3{font-size:min(1.4375rem,2.3vw)}.split h2,.order-grid h2{font-size:2rem}.order-grid .more{font-size:1rem}}
+@media(max-width:940px){.more{font-size:1.0625rem;padding:13px 18px}.item h3{font-size:min(1.4375rem,2.3vw)}.split h2,.order-grid h2{font-size:2rem}}
 
 /* телефон */
 @media(max-width:760px){
@@ -302,7 +309,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 }
 /* в браузере включён очень крупный текст */
 @media(max-width:19em){.item.item.item{grid-column:1/-1!important}li{font-size:1rem}.grid{grid-template-columns:minmax(0,1fr)}.langs a{padding-inline:5px}}
-@media(min-width:761px) and (max-width:36em){.split,.order-grid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item.item.item{grid-column:auto}.item.item.item:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}.write{width:44px;padding:0}.write span{display:none}}
+@media(min-width:761px) and (max-width:36em){.split figure{width:min(100%,420px);margin-inline:auto}.split,.order-grid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item.item.item{grid-column:auto}.item.item.item:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}.write{width:44px;padding:0}.write span{display:none}}
 /* скрипты выключены */
 @media(scripting:none){header,header.over{position:absolute;inset-inline:0;background:none}.wait .hanger{animation-delay:0s}}
 /* режим высокой контрастности: формы видны по контуру */

@@ -107,7 +107,7 @@ for(const l of LANGS){
     jsonld:jsonld(l),aboutSet:srcset("15-klubnika-v-cvetke"),aboutSizes,
     fonts:`<link rel="preload" as="font" type="font/woff2" href="/fonts/${FONT[l]}.woff2" crossorigin>`,
     langs:langLinks(l,SHORT),icon:ICON,go:GO,
-    wa:esc(chat("")),waGift:esc(chat(t.gMsg)),ig:IG,fb:esc(LINKS.facebook),
+    wa:esc(chat("")),ig:IG,fb:esc(LINKS.facebook),
     hangers:P.filter(p=>p.hang).map(flower).join("")+P.filter(p=>p.hang).map(p=>hanger(p,l)).join("")+"\n      ",
     cards:P.map(p=>card(p,l)).join("")+Array.from({length:Math.max(0,PLACES-P.length)},(_,i)=>soon(t,i)).join("")+"\n      "};
   const need=(o,k)=>{if(o[k]===undefined)throw Error(`нет текста «${k}» (${l})`);return o[k]};

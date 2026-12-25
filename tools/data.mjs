@@ -1,4 +1,3 @@
-/* gB и gMsg: подарочный набор к Ту би-Шват. После праздника (23 января 2027) убрать его из обоих текстов. */
 /* Весь текст, цены и ссылки сайта. После правки: node tools/build.mjs */
 /* Ссылки на мессенджеры. Пустая ссылка WhatsApp = кнопки ведут в Instagram. */
 export const LINKS={
@@ -14,7 +13,6 @@ ru:{
   sold:"Продано",
   waSim:"Здравствуйте! Хочу похожее изделие:",
   nf:"Такой страницы нет",
-  gB:"Подарочный набор к Ту би-Шват",
   wr:"Написать мне в WhatsApp",
   buy:"Заказать в WhatsApp",
   ask:"Узнать цену в WhatsApp",
@@ -33,7 +31,10 @@ ru:{
   price:"Цена по запросу",
   abT:"Леплю руками, без фабричных форм.",
   abP:"Я делаю каждое украшение небольшими сериями. Оттенки смешиваю вручную, поэтому точных повторов не бывает.",
-  orT:"Чтобы заказать, просто напишите.",
+  orT:"Заказ в три шага.",
+  or1:"Выберите украшение и нажмите на него.",
+  or2:"Напишите в WhatsApp: сообщение уже готово.",
+  or3:"Договоримся об оплате (наличные, перевод или Bit) и о доставке или встрече.",
   foot:"Личная мастерская украшений · Израиль",
   alt1:"Кулон-клубника на малиновом замшевом шнурке",
   lg:"Язык",
@@ -41,7 +42,6 @@ ru:{
   waHi:"Здравствуйте! Хочу заказать:",
   waQ:"Он ещё в наличии?",
   waP:"Подскажите, пожалуйста, цену.",
-  gMsg:"Здравствуйте! Хочу подарочный набор к Ту би-Шват.",
 },
 en:{
   title:"Clay Things — handmade clay jewelry from Israel",
@@ -49,7 +49,6 @@ en:{
   sold:"Sold",
   waSim:"Hi! I'd like one similar to:",
   nf:"This page doesn't exist",
-  gB:"Tu BiShvat gift set",
   wr:"Message me on WhatsApp",
   buy:"Order on WhatsApp",
   ask:"Ask the price on WhatsApp",
@@ -68,7 +67,10 @@ en:{
   price:"Price on request",
   abT:"Shaped by hand, not cast in a factory mold.",
   abP:"I make every piece in small series. I mix the shades by hand, so no two are ever exactly alike.",
-  orT:"To order, just send a message.",
+  orT:"Order in three steps.",
+  or1:"Pick a piece and tap it.",
+  or2:"Message me on WhatsApp: the text is already written.",
+  or3:"We agree on payment (cash, bank transfer or Bit) and on delivery or meeting up.",
   foot:"Personal jewelry studio · Israel",
   alt1:"Strawberry pendant on a raspberry suede cord",
   lg:"Language",
@@ -76,7 +78,6 @@ en:{
   waHi:"Hi! I'd like to order:",
   waQ:"Is it still available?",
   waP:"Could you tell me the price?",
-  gMsg:"Hi! I'd like a Tu BiShvat gift set.",
 },
 he:{
   title:"Clay Things — תכשיטי חימר בעבודת יד, ישראל",
@@ -84,7 +85,6 @@ he:{
   sold:"נמכר",
   waSim:"היי! אשמח להזמין תכשיט דומה ל:",
   nf:"העמוד לא נמצא",
-  gB:"סט מתנה לט״ו בשבט",
   wr:"שלחו הודעה בוואטסאפ",
   buy:"להזמנה בוואטסאפ",
   ask:"לבירור המחיר בוואטסאפ",
@@ -103,7 +103,10 @@ he:{
   price:"המחיר בתיאום",
   abT:"בעבודת יד, בלי תבניות של מפעל.",
   abP:"כל תכשיט נעשה בכמויות קטנות, והגוונים מעורבבים ביד, כך שאין שני תכשיטים זהים.",
-  orT:"כדי להזמין, פשוט שולחים הודעה.",
+  orT:"מזמינים בשלושה צעדים.",
+  or1:"בוחרים תכשיט ולוחצים עליו.",
+  or2:"כותבים לי בוואטסאפ: ההודעה כבר מוכנה.",
+  or3:"מתאמים תשלום (מזומן, העברה בנקאית או ביט) ומשלוח או מפגש.",
   foot:"סטודיו אישי לתכשיטים · ישראל",
   alt1:"תליון תות על שרוך זמש בצבע פטל",
   lg:"שפה",
@@ -111,7 +114,6 @@ he:{
   waHi:"שלום! אשמח להזמין:",
   waQ:"הוא עדיין זמין?",
   waP:"אשמח לדעת מה המחיר.",
-  gMsg:"שלום! אשמח לסט מתנה לט״ו בשבט.",
 },
 };
 
