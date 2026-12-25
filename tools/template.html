@@ -44,6 +44,7 @@
     <div class="rail">{{hangers}}</div>
     <div class="intro">
       <h1>{{t.h1}}</h1>
+      <p>{{t.sub}}</p>
       <a class="more" href="#collection">{{t.cta1}}</a>
     </div>
   </div>
@@ -86,7 +87,9 @@
 <dialog class="view" aria-labelledby="vt">
   <div class="sheet">
     <button class="x" type="button" aria-label="{{t.close}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="gallery"><div class="shots" role="group" aria-labelledby="vt"></div><div class="thumbs"></div></div>
+    <div class="gallery">
+      <div class="frame"><div class="shots" role="group" aria-labelledby="vt"></div><button class="loupe" type="button" aria-label="{{t.zoom}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20M10.500 7.800v5.400M7.800 10.500h5.400"/></svg></button></div>
+      <div class="thumbs"></div></div>
     <div class="info">
       <h2 id="vt"></h2>
       <p class="cost"></p>
@@ -94,6 +97,11 @@
       <a class="more buy" href="{{wa}}" target="_blank" rel="noopener noreferrer">{{icon}}<span></span></a>
     </div>
   </div>
+</dialog>
+
+<dialog class="zoom" aria-label="{{t.zoom}}">
+  <button class="x" type="button" aria-label="{{t.close}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pan" tabindex="0"></div>
 </dialog>
 
 <footer><p class="wrap">{{t.foot}}</p></footer>

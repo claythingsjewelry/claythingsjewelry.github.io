@@ -21,7 +21,7 @@ section{position:relative;padding-block:clamp(88px,9vw,140px) clamp(64px,8vw,120
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,5vw,64px)}
 .ico{width:22px;height:22px;flex:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
-:is(.more,.write,.msgr a,.langs a,.x):focus-visible{border-radius:99px}
+:is(.more,.write,.msgr a,.langs a,.x,.loupe):focus-visible{border-radius:99px}
 .item:focus-visible{border-radius:34px}
 /* у кулона подсвечен он сам по своей форме, а не прямоугольник вместе со шнурком */
 .hanger:focus-visible{outline:none}
@@ -66,7 +66,7 @@ header .logo{line-height:44px}
 .h-klubnika{--x:16.7%;--len:calc(var(--low) - var(--s)*.3);--cord:#d3145f;--petal:var(--sun)}
 .h-yabloko{--x:50%;--dip:.06;--len:var(--low);--cord:#7a3d2a;--petal:var(--lime)}
 .h-pomidor{--x:83.3%;--len:max(92px,var(--low) - var(--s)*.4);--cord:#fff3cf;--petal:var(--sky)}
-.flower{position:absolute;overflow:visible;width:calc(var(--size)*1.62);height:calc(var(--size)*1.62);top:calc(var(--len) + 22px - var(--size)*var(--fy,.33));inset-inline-start:calc(var(--x) - var(--size)*.81);fill:var(--petal);animation:bloom .8s cubic-bezier(.3,1.3,.5,1) both}
+.flower{position:absolute;overflow:visible;width:calc(var(--size)*var(--r,1.62));height:calc(var(--size)*var(--r,1.62));top:calc(var(--len) + 22px - var(--size)*(var(--fy,.33) - (1.62 - var(--r,1.62))/2));inset-inline-start:calc(var(--x) - var(--size)*var(--r,1.62)/2);fill:var(--petal);animation:bloom .8s cubic-bezier(.3,1.3,.5,1) both}
 /* цветок стоит ровно за кулоном: у кулонов разная высота */
 .flower.h-klubnika{--fy:.185}.flower.h-yabloko{--fy:.41}
 @keyframes bloom{from{scale:.5;rotate:-60deg;opacity:0}}
@@ -103,6 +103,7 @@ header .logo{line-height:44px}
 .label span{background:var(--cream);font-weight:900;font-size:1.375rem;border-radius:99px;padding:5px 14px;margin-top:-3px;rotate:4deg}
 .intro{position:relative;z-index:1;padding:32px 18px 36px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .hero h1{font-size:clamp(2.25rem,min(7.2vw,8.4svh),5.75rem);max-width:13em}
+.intro p{font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.35;margin-top:-4px;text-wrap:balance}
 .bit{position:absolute;z-index:4;pointer-events:none;transform:scale(0)}
 
 /* коллекция: каждая карточка своего цвета и открывает окно с крупным фото */
@@ -151,7 +152,7 @@ a.item{cursor:pointer}
 /* ряды одной высоты, пока рядом с изделиями стоят свободные места */
 @media(min-width:761px){.grid:has(.soon){grid-auto-rows:1fr}}
 
-/* о мастерской */
+/* о том, как сделано */
 #about{background:var(--pink);--up:var(--sun)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 /* фото в цветке с жёлтыми лепестками, как у кулонов на первом экране */
@@ -185,15 +186,17 @@ a.item{cursor:pointer}
 footer{background:var(--sky);padding:0 0 34px;font-size:0.9375rem;text-align:center}
 /* окно изделия: крупное фото, описание и заказ. На телефоне выезжает снизу. */
 html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
-.view{position:fixed;inset:0;margin:auto;width:min(100% - 48px,1080px,150dvh);max-width:none;max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:34px;background:var(--c,var(--cream));color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.view{position:fixed;inset:0;margin:auto;width:min(100% - 48px,1080px,150dvh);max-width:none;max-height:calc(100dvh - 48px);padding:0;border:0;background:none;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .view::backdrop{background:#4a0a22b3}
 .view[open]{animation:rise .38s cubic-bezier(.2,.9,.3,1)}
 .view[open]::backdrop{animation:dim .3s}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}}
 @keyframes dim{from{opacity:0}}
-.sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 32px;align-items:center;padding:16px;padding-inline-end:36px}
+/* цвет и скругление у листа, а не у прокручиваемого окна: иначе Chrome рисует по углам чёрные треугольники */
+.sheet{position:relative;border-radius:34px;background:var(--c,var(--cream));display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 32px;align-items:center;padding:16px;padding-inline-end:36px}
 /* рамка фото 7:5 на любом экране: в неё помещаются и кулон по центру, и бант сбоку */
-.shots{position:relative;aspect-ratio:7/5;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;max-height:calc(100dvh - 148px);border-radius:20px;background:#4a0a2214}
+.frame{position:relative}
+.shots{position:relative;container-type:size;aspect-ratio:7/5;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;max-height:calc(100dvh - 148px);border-radius:20px}
 .shots::-webkit-scrollbar{display:none}
 /* миниатюра видео: значок «играть», а пока видео идёт, «пауза» */
 .thumbs svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;padding:6px;border-radius:99px;background:var(--cream);fill:var(--ink)}
@@ -201,7 +204,21 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .shots:focus-visible{outline-offset:-6px;border-radius:20px}
 .shots :is(img,video){display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 /* обложка видна целиком */
-.view .cover{object-fit:contain;background:#fff}
+.view .cover{object-fit:contain}
+.shots .cover{clip-path:inset(0 calc(50% - 37.5cqh) round 20px)}
+.shots img{cursor:zoom-in}
+/* лупа в углу рамки: нажатие на неё или на само фото показывает его крупно */
+.loupe{position:absolute;inset-block-end:10px;inset-inline-end:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:99px;background:#fff8eae6;color:var(--ink);cursor:pointer;transition:transform .18s var(--calm)}
+.loupe svg{width:24px;height:24px}
+@media(hover:hover){.loupe:hover{transform:scale(1.08)}}
+.loupe:active{transform:scale(.94)}
+.zoom{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--cream);overflow:hidden}
+.zoom[open]{animation:dim .25s}
+.pan{width:100%;height:100%;overflow:auto;direction:ltr;overscroll-behavior:contain;scrollbar-width:none;cursor:zoom-out}
+.pan::-webkit-scrollbar{display:none}
+.pan:focus-visible{outline-offset:-6px}
+.pan img{max-width:none}
+.zoom .x{position:fixed}
 /* вытянутое изделие видно целиком (поле fon), по бокам размытый кадр того же фото */
 .shots .whole{object-fit:contain;background:center/cover}
 .shots .fon-brelok-limon{background-image:url(/img/fon-brelok-limon.webp)}
@@ -210,13 +227,14 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 .shots .fon-kruzhevo{background-image:url(/img/fon-kruzhevo.webp)}
 .shots .fon-cvetok{background-image:url(/img/fon-cvetok.webp)}
 /* миниатюры стоят под фото и никогда не закрывают украшение */
-.thumbs{display:flex;gap:10px;padding-top:12px}
+.thumbs{display:flex;justify-content:center;gap:10px;padding-top:12px}
 .thumbs:empty{display:none}
 .thumbs button{position:relative;width:56px;height:56px;padding:0;border:3px solid #0000;border-radius:16px;overflow:hidden;background:none;cursor:pointer;transition:transform .18s var(--spring),border-color .2s}
 @media(hover:hover){.thumbs button:hover{border-color:#4a0a2259}}
 .thumbs button:active{transform:scale(.92)}
 .thumbs button[aria-current=true]{border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.thumbs .cover{background:#fff}
 .info h2{font-size:clamp(1.75rem,3.2vw,2.5rem);padding-inline-end:44px}
 .cost{font-weight:900;font-size:1.875rem;line-height:1.2;margin-top:12px}
 .cost small{margin-inline-start:12px;font-size:1.0625rem;font-weight:500}
@@ -239,6 +257,9 @@ html:has(.view[open]){overflow:hidden;padding-right:var(--bar,0)}
 
 @media(max-width:940px){.more{font-size:1.0625rem;padding:13px 18px}.item h3{font-size:min(1.4375rem,2.3vw)}.split h2,.order-grid h2{font-size:2rem}}
 
+/* планшет: кулоны чуть меньше, чтобы цветы целиком помещались на экран */
+@media(min-width:761px) and (max-width:1100px){.hanger,.flower{--s:min(var(--h)*.4,24vw,300px);--r:1.45}}
+
 /* телефон */
 @media(max-width:760px){
 html{scroll-padding-top:60px}
@@ -252,18 +273,20 @@ html{scroll-padding-top:60px}
 .label{font-size:min(.9375rem,4.2vw);margin-top:6px}
 .label b{padding:4px 12px}
 .label span{font-size:min(1.1875rem,5.4vw);padding:3px 12px}
-.intro{padding:20px 14px 24px;gap:16px}
+.intro{padding:18px 14px 24px;gap:14px}
+.intro p{font-size:min(1.0625rem,4.4vw);margin-top:-4px}
 .hero h1{font-size:min(clamp(1.75rem,min(9.4vw,6svh),2.75rem),10vw)}
 .more{font-size:1.0625rem;padding:10px 22px}
 .head{gap:10px}
+#collection .wrap{padding-inline:min(14px,3.6vw)}
 .head p{font-size:1.0625rem}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
 .item.item.item{grid-column:auto}
-.item.item.item:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
-.item{border-radius:26px;padding:8px 8px 16px}
-.ph img{border-radius:18px}
+.item.item.item:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+.item{border-radius:26px;padding:6px 6px 16px}
+.ph img,.soon .ph{border-radius:20px}
 .badge{font-size:.8125rem;padding:4px 10px;inset-block-start:-16px;inset-inline-start:2px}
-.item h3{font-size:clamp(.875rem,3.75vw,1.1875rem);margin:13px -4px 10px}
+.item h3{font-size:clamp(.8125rem,3.75vw,1.1875rem);margin:13px -4px 10px}
 .price{font-size:1.1875rem;padding:0 16px;padding-block:6px!important}
 .price.ask{font-size:min(.9375rem,3.8vw);padding:0 12px;padding-block:8px!important}
 section{padding-block:72px 60px}
@@ -271,17 +294,21 @@ section{padding-block:72px 60px}
 .split p,.terms{font-size:1.0625rem}
 .split h2,.order-grid h2{font-size:min(2rem,8.2vw)}
 .split figure{width:min(100%,300px);margin-inline:auto}
-.view{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - 40px);border-radius:26px 26px 0 0}
+.view{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - 40px)}
 @keyframes rise{from{transform:translateY(100%)}}
-.sheet{grid-template-columns:minmax(0,1fr);padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
-.shots{border-radius:18px}
+.sheet{border-radius:26px 26px 0 0;grid-template-columns:minmax(0,1fr);padding:10px 10px calc(16px + env(safe-area-inset-bottom))}
+/* рамка ниже у фото на модели и выше у обложек; нижний край окна стоит на месте */
+.shots{border-radius:18px;aspect-ratio:auto;height:calc((100vw - 20px)*5/7);transition:height .4s var(--calm)}
+.shots.tall{height:clamp((100vw - 20px)*5/7,100dvh - 364px,(100vw - 20px)*4/3)}
+.shots.still{transition:none}
 .thumbs{padding:8px 10px 0}
 .thumbs button{width:48px;height:48px;border-radius:14px}
 .thumbs img{border-radius:9px}
-.info{padding:16px 10px 0}
-.info h2{font-size:1.75rem;padding:0}
-.cost{font-size:1.5rem;margin-top:8px}
-.view .terms{margin:10px 0 16px;line-height:1.4}
+.info{padding:12px 10px 0}
+.info h2{font-size:1.625rem;padding:0}
+.cost{font-size:1.5rem;margin-top:6px}
+.view .terms{margin:8px 0 14px;font-size:min(1rem,4.2vw);line-height:1.35}
+.view .terms li+li{margin-top:4px}
 /* кнопка заказа всегда видна, даже если описание длиннее экрана */
 .buy{display:flex;justify-content:center;position:sticky;bottom:10px;z-index:1}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -291,23 +318,28 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 /* телефон и узкое окно стоя: кулоны крупнее, на разной глубине */
 @media(max-width:760px) and (max-aspect-ratio:1/1){
 .rail{display:block;width:100%;padding:0;flex-basis:380px}
-.hanger,.flower{--lab:4.1rem;--s:min(var(--h)*.33,43vw)}
+.hanger,.flower{--lab:4.1rem;--s:min(var(--h)*.33,42vw);--r:1.54}
 .hanger{position:absolute;top:0;inset-inline-start:calc(var(--x) - var(--size)/2)}
-.h-klubnika{--x:22.5%;--len:max(82px,var(--h)*.26 - 42px)}
-.h-klubnika.hanger,.h-klubnika.flower{--size:min(42vw,var(--h)*.325)}
-.h-pomidor{--x:79%;--len:max(80px,var(--h)*.14)}
-.h-pomidor.hanger,.h-pomidor.flower{--size:max(27vw,min(37vw,(var(--low) - var(--len) - var(--lab) - 12px)/.965))}
-.h-yabloko{--x:56.5%}
+.h-klubnika{--x:26.5%;--len:max(82px,var(--h)*.26 - 42px)}
+.h-klubnika.hanger,.h-klubnika.flower{--size:min(35vw,var(--h)*.31)}
+.h-pomidor{--x:76%;--len:max(80px,var(--h)*.14)}
+.h-pomidor.hanger,.h-pomidor.flower{--size:max(27vw,min(32.5vw,(var(--low) - var(--len) - var(--lab) - 12px)/.965))}
+.h-yabloko{--x:53%}
 .hanger.h-klubnika,.hanger.h-pomidor{z-index:2}
+/* подписи соседей отодвинуты к краям экрана, чтобы не закрывать яблоко */
+.h-klubnika .label{inset-inline-end:6vw}
+.h-pomidor .label{inset-inline-start:6vw}
 .cord{width:34%;-webkit-mask-image:linear-gradient(#0000 46px,#000 72px);mask-image:linear-gradient(#0000 46px,#000 72px)}
 .cord path{stroke-width:4.5}.cord path:first-child{stroke-width:6.5}
 }
 /* невысокий телефон */
+@media(max-width:760px) and (max-aspect-ratio:1/1) and (max-height:700px){.hanger,.flower{--s:min(var(--h)*.315,42vw)}}
 @media(max-width:760px) and (max-aspect-ratio:1/1) and (max-height:620px){
-.h-klubnika{--x:21%}
-.h-klubnika.hanger,.h-klubnika.flower{--size:min(40vw,var(--h)*.29)}
+.h-klubnika.hanger,.h-klubnika.flower{--size:min(35vw,var(--h)*.29)}
 .h-yabloko{--x:53%}
 .h-pomidor{--len:66px}
+.rail{flex-basis:350px}
+.intro{padding-block:12px 20px;gap:12px}
 .hero h1{font-size:7.4vw}
 }
 /* телефон боком: кулоны слева, заголовок и кнопка рядом */
@@ -337,7 +369,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 @media(scripting:none){header,header.over{position:absolute;inset-inline:0;background:none}.wait .hanger{animation-delay:0s}}
 /* режим высокой контрастности: формы видны по контуру */
 @media(forced-colors:active){.hanger:focus-visible{outline:3px solid}.price,.badge,.label b,.label span{border:1px solid}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger,.wait .hanger,.flower,.view[open],.view[open]::backdrop{animation:none}.item,.more,.write,.msgr a,.x,.thumbs button,header{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hanger,.wait .hanger,.flower,.view[open],.view[open]::backdrop{animation:none}.item,.more,.write,.msgr a,.x,.thumbs button,.loupe,.shots,header{transition:none}.zoom[open]{animation:none}}
 
 /* Какая часть фото видна в карточке (поле pos в tools/data.mjs). */
 .pos-50-50{object-position:50% 50%}

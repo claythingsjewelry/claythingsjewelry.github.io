@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageOps
 
-SIZE, MAX_W, MAX_H = .90, .92, .93                   # SIZE и MAX_W в долях ширины обложки, MAX_H в долях высоты
+SIZE, MAX_W, MAX_H = .95, .955, .965                  # SIZE и MAX_W в долях ширины обложки, MAX_H в долях высоты
 
 src, name = sys.argv[1:3]
 im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
@@ -19,9 +19,9 @@ x0, y0, x1, y1 = diff.getbbox()
 if min(x0, y0, w - x1, h - y1) <= w * .01:
     sys.exit(f"{src}: изделие обрезано краем картинки, нужна картинка целиком")
 iw, ih = x1 - x0, y1 - y0
-cw = max((iw * ih) ** .5 / SIZE, iw / MAX_W, ih / MAX_H * .75)
-ch = cw / .75
 cx, cy = float(sys.argv[3]) * w if len(sys.argv) > 3 else (x0 + x1) / 2, (y0 + y1) / 2
+cw = max((iw * ih) ** .5 / SIZE, 2 * max(cx - x0, x1 - cx) / MAX_W, ih / MAX_H * .75)
+ch = cw / .75
 box = [round(v) for v in (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)]
 out = Image.new("RGB", (box[2] - box[0], box[3] - box[1]), "white")
 out.paste(im, (-box[0], -box[1]))

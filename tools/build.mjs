@@ -12,6 +12,8 @@ const SHORT={en:"EN",ru:"RU",he:"HE"},LONG={en:"English",ru:"Русский",he:
 const FONT={en:"rubik-latin",ru:"rubik-cyrillic",he:"rubik-hebrew"};
 const LANGS=Object.keys(PATH);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Русские предлоги и союзы из одной-двух букв не остаются в конце строки. */
+const glue=(s,l)=>l==="ru"?s.replace(/(?<=^|[\s«(])([а-яё]{1,2}) /gi,"$1\u00a0"):s;
 const template=read(file("tools/template.html"),"utf8");
 /* Значки, которые встречаются на странице несколько раз. */
 const ICON=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.1c.3-.5.6-.5.9-.5h.5l1 2.4-.6.9c.5 1 1.5 1.9 2.6 2.5l.9-.8 2.3 1v.6c0 .4-.3.8-.7 1-1.5.8-3.9-.3-5.6-2.1S8.1 9.6 8.8 8.1z" fill="currentColor" stroke="none"/></svg>`;
@@ -76,7 +78,7 @@ function card(p,l){
   const t=T[l],sold=p.stock===0;
   const badge=sold?t.sold:p.stock?t.stock:"";
   return `
-        <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(p.s[l].replaceAll(" ·","\u00a0·"))}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
+        <a class="item${sold?" sold":""}" data-cta="${esc(sold?t.sim:p.price?t.buy:t.ask)}" data-about="${esc(glue(p.s[l],l).replaceAll(" ·","\u00a0·"))}"${p.size?` data-size="${esc(t.size+": "+p.size)}"`:""} href="${order(p,l)}" target="_blank" rel="noopener noreferrer">
           <span class="ph">${badge?`<span class="badge">${esc(badge)}</span>`:""}${photo(p.img,p.pos,"")}</span>
 ${(p.more||[]).map(m=>`          <template>${photo(m.img,m.pos,p.n[l],m.fon)}</template>\n`).join("")}${p.video?`          <template>${video(p.video,`${p.n[l]}, ${t.vid}`,p.whole)}</template>\n`:""}          <h3>${esc(p.n[l])}</h3>
           <span class="price${p.price?"":" ask"}">${money(p.price||t.price)}</span>
@@ -113,7 +115,7 @@ for(const l of LANGS){
     cards:P.map(p=>card(p,l)).join("")+Array.from({length:Math.max(0,PLACES-P.length)},(_,i)=>soon(t,i)).join("")+"\n      "};
   const need=(o,k)=>{if(o[k]===undefined)throw Error(`нет текста «${k}» (${l})`);return o[k]};
   const html=template
-    .replace(/\{\{t\.(\w+)\}\}/g,(_,k)=>esc(need(t,k)))
+    .replace(/\{\{t\.(\w+)\}\}/g,(_,k)=>esc(glue(need(t,k),l)))
     .replace(/\{\{(\w+)\}\}/g,(_,k)=>need(vars,k));
   mkdirSync(file("."+PATH[l]),{recursive:true});
   write(file("."+PATH[l]+"index.html"),html);
