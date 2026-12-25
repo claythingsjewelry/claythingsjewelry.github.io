@@ -1,9 +1,9 @@
 /* Первый экран: прозрачная шапка и кулоны, которые качаются на шнурках. */
 (function(){
   var header=document.querySelector("header"),hero=document.querySelector(".hero");
-  /* пока кулоны падают (landed=false), шапка закрашена и не даёт им закрыть логотип */
-  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,landed=!hero||calm;
-  function top(){header.classList.toggle("over",landed&&scrollY<40)}
+  /* страница прокручена: под шапкой появляется тень, видно, что она лежит выше */
+  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function top(){header.classList.toggle("over",scrollY>4)}
   top();
   addEventListener("scroll",top,{passive:true});
   /* сменили язык: остаёмся на том же месте страницы */
@@ -29,38 +29,42 @@
 
   /* окно изделия: крупное фото, описание и кнопка заказа */
   var view=document.querySelector(".view"),cards=[].slice.call(document.querySelectorAll("a.item"));
-  var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
-  function toggle(film){if(film.paused){var p=film.play();if(p)p.catch(function(){})}else film.pause()}
+  var zoom=document.querySelector(".zoom"),pan=zoom.querySelector(".pan"),loupe=document.querySelector("template.lens").content.firstElementChild;
   /* номер фото, которое сейчас в рамке, и переход к другому; на иврите фото идут справа налево */
   function current(s){return Math.round(Math.abs(s.scrollLeft)/s.clientWidth)}
   function go(i){
     var s=view.querySelector(".shots"),to=s.children[i];
     if(to)s.scrollTo({left:to.offsetLeft-s.firstChild.offsetLeft,behavior:calm?"auto":"smooth"});
   }
-  /* на телефоне рамка выше у обложек и вытянутых фото, чтобы изделие было крупным */
-  function fit(s,i){s.classList.toggle("tall",/\b(cover|whole)\b/.test(s.children[i].className))}
+  /* какое фото показано: миниатюра подсвечена, лупа доступна с клавиатуры только у него;
+     на телефоне рамка выше у обложек и вытянутых фото, чтобы изделие было крупным */
+  function mark(s,at){
+    if(!s.children[at])return;
+    s.classList.toggle("tall",/\b(cover|whole)\b/.test(s.children[at].className));
+    [].forEach.call(s.children,function(p,i){p.querySelector(".loupe").tabIndex=i===at?0:-1});
+    [].forEach.call(view.querySelectorAll(".thumbs button"),function(b,i){b.setAttribute("aria-current",i===at)});
+  }
   function show(card){
     var q=function(c){return view.querySelector(c)},price=card.querySelector(".price"),cost=q(".cost"),name=card.querySelector("h3").textContent;
+    /* прежнее окно ещё уходит: закрываем его до конца, чтобы в нём не мелькнуло новое изделие */
+    if(view.open)drop(view);
     /* фото: главное и остальные из <template>; листаются пальцем или миниатюрами */
     var shots=q(".shots"),thumbs=q(".thumbs"),photos=[card.querySelector("img")];
     card.querySelectorAll("template").forEach(function(t){photos.push(t.content.firstElementChild)});
     shots.replaceChildren();thumbs.replaceChildren();
     photos.forEach(function(img,i){
-      var big=document.importNode(img,false),film=img.tagName==="VIDEO";
-      if(film)big.muted=true;else{big.sizes="(max-width:760px) 100vw, 640px";big.loading="eager";big.alt=img.alt||name}
-      shots.append(big);
+      /* место фото, само фото в своих пропорциях и лупа в его углу */
+      var big=document.importNode(img,false),slide=document.createElement("div"),pic=document.createElement("div"),b=loupe.cloneNode(true);
+      big.sizes="(max-width:760px) 100vw, 640px";big.loading="eager";big.alt=img.alt||name;big.className="";
+      /* пока крупная обложка грузится, на её месте уже загруженная с карточки */
+      if(!i&&img.currentSrc)big.style.backgroundImage="url("+img.currentSrc+")";
+      slide.className="slide "+img.className;pic.className="pic";pic.style.setProperty("--r",img.getAttribute("width")/img.getAttribute("height"));
+      pic.append(big,b);slide.append(pic);shots.append(slide);
       if(photos.length<2)return;
-      var b=document.createElement("button"),small=film?new Image():document.importNode(img,false);
-      if(film)small.src=img.poster;else{small.sizes="56px";small.loading="eager"}
-      small.alt="";b.type="button";b.setAttribute("aria-label",film?big.getAttribute("aria-label"):big.alt+", "+(i+1));b.setAttribute("aria-current",!i);b.append(small);thumbs.append(b);
-      if(film){
-        b.insertAdjacentHTML("beforeend",PLAY);
-        ["play","pause"].forEach(function(n){big.addEventListener(n,function(){b.classList.toggle("playing",!big.paused)})});
-        /* второе нажатие ставит на паузу и снова запускает */
-        b.addEventListener("click",function(){if(b.getAttribute("aria-current")==="true")toggle(big)});
-        big.addEventListener("click",function(){toggle(big)});
-      }
-      b.addEventListener("click",function(){go(i)});
+      var t=document.createElement("button"),small=document.importNode(img,false);
+      small.sizes="56px";small.loading="eager";small.alt="";
+      t.type="button";t.setAttribute("aria-label",big.alt+", "+(i+1));t.append(small);thumbs.append(t);
+      t.addEventListener("click",function(){go(i)});
     });
     /* несколько фото листаются и стрелками с клавиатуры */
     shots.tabIndex=photos.length>1?0:-1;
@@ -74,28 +78,47 @@
     q(".buy").href=card.dataset.buy;q(".buy span").textContent=card.dataset.cta;
     view.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
     document.documentElement.style.setProperty("--bar",innerWidth-document.documentElement.clientWidth+"px");
-    shots.classList.add("still");fit(shots,0);
-    view.showModal();view.scrollTop=0;shots.scrollLeft=0;
+    shots.classList.add("still");mark(shots,0);
+    view.showModal();view.scrollTop=0;shots.scrollTo({left:0,behavior:"instant"});
     requestAnimationFrame(function(){shots.classList.remove("still")});
-    try{history.pushState({view:1},"")}catch(x){}
+    step();
+  }
+  /* закрыть окно плавно; во время ухода его можно сразу открыть с другим изделием */
+  function leave(d){
+    if(!d.open||d.classList.contains("leaving"))return;
+    if(calm){d.close();return}
+    d.classList.add("leaving");step();
+    d.timer=setTimeout(function(){drop(d)},220);
+  }
+  function drop(d){clearTimeout(d.timer);d.classList.remove("leaving");d.close()}
+  function shown(d){return d.open&&!d.classList.contains("leaving")}
+  /* Кнопка «назад» закрывает увеличенное фото, потом окно, потом уводит с сайта: для этого у каждого слоя есть
+     своя запись в истории. Браузер шагает по истории не сразу, поэтому новый шаг ждёт конца прежнего:
+     иначе при быстрых нажатиях запоздавший шаг закрывал уже следующее изделие. */
+  var busy=0;
+  function depth(){return history.state&&history.state.layer||0}
+  function step(){
+    if(busy)return;
+    var want=shown(zoom)?2:shown(view)?1:0,have=depth();
+    try{
+      while(have<want)history.pushState({layer:++have},"");
+      if(have>want){busy=setTimeout(function(){busy=0;step()},1000);history.go(want-have)}
+    }catch(x){}
   }
   if(view&&view.showModal){
     view.querySelector(".shots").addEventListener("scroll",function(){
-      var shots=this,at=current(this);
-      if(!shots.children[at])return;
-      fit(shots,at);
-      [].forEach.call(view.querySelectorAll(".thumbs button"),function(b,i){if(b.getAttribute("aria-current")===String(i===at))return;
-        b.setAttribute("aria-current",i===at);
-        /* видео играет, только пока его видно */
-        var film=shots.children[i];
-        if(film.tagName==="VIDEO"&&(i===at?!calm&&film.paused:!film.paused))toggle(film);
-      });
+      var at=current(this),b=view.querySelectorAll(".thumbs button")[at];
+      if(b&&b.getAttribute("aria-current")!=="true")mark(this,at);
     },{passive:true});
-    /* кнопка «назад» на телефоне закрывает окно, а не уводит с сайта */
     addEventListener("popstate",function(){
-      var s=history.state||{};
-      if(zoom.open&&!s.zoom)zoom.close();
-      if(view.open&&!s.view)view.close();
+      if(busy){clearTimeout(busy);busy=0;step();return}
+      if(depth()<2)leave(zoom);
+      if(depth()<1)leave(view);
+      step();
+    });
+    [zoom,view].forEach(function(d){
+      d.addEventListener("cancel",function(e){if(e.target===d){e.preventDefault();leave(d)}});
+      d.addEventListener("close",function(){if(d===zoom&&!d.open)pan.replaceChildren();step()});
     });
     /* стрелки листают фото, где бы ни стоял фокус в окне */
     view.addEventListener("keydown",function(e){
@@ -105,30 +128,34 @@
       go(Math.max(0,Math.min(s.children.length-1,current(s)+d)));
     });
     /* увеличенное фото на весь экран: пальцем его двигают, мышь ведёт за собой, нажатие закрывает */
-    var zoom=document.querySelector(".zoom"),pan=zoom.querySelector(".pan");
     function enlarge(img,x,y){
       var big=document.importNode(img,false),nw=+img.getAttribute("width"),nh=+img.getAttribute("height");
       var k=Math.max(innerWidth/nw,innerHeight/nh)*(innerWidth<=760?1.35:1.1),w=Math.round(nw*k),h=Math.round(nh*k);
       big.className="";big.sizes=w+"px";big.style.width=w+"px";big.style.height=h+"px";
-      pan.replaceChildren(big);zoom.showModal();pan.focus({preventScroll:true});
+      pan.replaceChildren(big);if(zoom.open)drop(zoom);zoom.showModal();pan.focus({preventScroll:true});
       pan.scrollTo({left:(w-innerWidth)*x,top:(h-innerHeight)*y,behavior:"instant"});
-      try{history.pushState({view:1,zoom:1},"")}catch(x){}
+      step();
     }
-    view.querySelector(".loupe").addEventListener("click",function(){
-      var s=view.querySelector(".shots");enlarge(s.children[current(s)],.5,.65);
-    });
     view.querySelector(".shots").addEventListener("click",function(e){
-      if(e.target.tagName!=="IMG")return;
-      var r=e.target.getBoundingClientRect();
-      enlarge(e.target,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+      var pic=e.target.closest(".pic");if(!pic)return;
+      var img=pic.querySelector("img"),r=img.getBoundingClientRect(),tap=e.target===img;
+      enlarge(img,tap?(e.clientX-r.left)/r.width:.5,tap?(e.clientY-r.top)/r.height:.65);
     });
-    zoom.addEventListener("click",function(){zoom.close()});
+    zoom.addEventListener("click",function(){leave(zoom)});
     zoom.addEventListener("pointermove",function(e){
       if(e.pointerType==="mouse")pan.scrollTo({left:(pan.scrollWidth-innerWidth)*e.clientX/innerWidth,top:(pan.scrollHeight-innerHeight)*e.clientY/innerHeight,behavior:"instant"});
     });
-    zoom.addEventListener("close",function(){pan.replaceChildren();if(history.state&&history.state.zoom)history.back()});
-    view.addEventListener("close",function(){view.querySelectorAll("video").forEach(function(f){f.pause()});if(history.state&&history.state.view)history.back()});
-    view.addEventListener("click",function(e){if(e.target===view||e.target.closest(".x"))view.close()});
+    var spot=[0,0];
+    view.addEventListener("click",function(e){
+      /* окно ещё уходит, а нажали уже на другую карточку: открываем её сразу */
+      if(view.classList.contains("leaving")){
+        if(e.target!==view||Math.abs(e.clientX-spot[0])+Math.abs(e.clientY-spot[1])<30)return;
+        drop(view);
+        var a=document.elementFromPoint(e.clientX,e.clientY);a=a&&a.closest("a.item");if(a)a.click();
+        return;
+      }
+      if(e.target===view||e.target.closest(".x")){spot=[e.clientX,e.clientY];leave(view)}
+    });
     cards.concat([].slice.call(hero.querySelectorAll(".hanger"))).forEach(function(a){
       /* ссылка на WhatsApp переезжает на кнопку в окне: иначе браузер внутри приложения открывает её вместо окна */
       a.dataset.buy=a.href;a.removeAttribute("href");a.tabIndex=0;
@@ -239,8 +266,7 @@
     var el=p.el;
     /* кулон долетел: пружинит и рассыпает конфетти */
     el.addEventListener("animationend",function(e){if(e.target!==el)return;
-      squash(p.img);burst(p,6);
-      if(p===items[items.length-1]){landed=true;top()}});
+      squash(p.img);burst(p,6)});
     function angle(e){
       var r=hero.getBoundingClientRect(),x=el.offsetLeft+el.offsetWidth/2;
       return Math.atan2(x-(e.clientX-r.left),Math.max(60,e.clientY-r.top))*180/Math.PI;

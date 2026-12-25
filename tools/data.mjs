@@ -18,7 +18,6 @@ ru:{
   ask:"Узнать цену в WhatsApp",
   sim:"Хочу похожее",
   soon:"Скоро",
-  vid:"видео",
   close:"Закрыть",
   size:"Размер",
   pay:"Оплата: наличные, перевод или Bit",
@@ -56,7 +55,6 @@ en:{
   ask:"Ask the price on WhatsApp",
   sim:"I want one like this",
   soon:"Coming soon",
-  vid:"video",
   close:"Close",
   size:"Size",
   pay:"Payment: cash, bank transfer or Bit",
@@ -94,7 +92,6 @@ he:{
   ask:"לבירור המחיר בוואטסאפ",
   sim:"אשמח לתכשיט דומה",
   soon:"בקרוב",
-  vid:"סרטון",
   close:"סגירה",
   size:"מידות",
   pay:"תשלום: מזומן, העברה בנקאית או ביט",
@@ -134,7 +131,6 @@ export const PLACES=12;
    s: описание в окне изделия и для поисковиков. size: размер, например "3 × 4 см"; без него строка не показывается.
    more: настоящие фото того же изделия, их листают в окне после обложки; фото кадрируют так, чтобы изделие было в центре: тогда pos "50% 50%" подходит любому экрану.
    fon:"имя" вместо pos: фото видно целиком на любом экране, по бокам размытый кадр img/fon-имя.webp (класс .fon-имя в css).
-   video: короткое видео без звука. 25 дек 2026 Лев попросил видео с сайта убрать, поле сейчас не используется.
    hang: кулон на первом экране, h: короткая подпись под ним, картинка img/cut-имя.webp и класс .h-имя в css. */
 export const P=[
 {img:"cover-klubnika",more:[{img:"22-klubnika-kruzhevo",pos:"50% 50%"},{img:"16-klubnika-portret",pos:"50% 50%"}],hang:"klubnika",h:{ru:"Клубника",en:"Strawberry",he:"תות"},stock:1,price:"₪119",n:{ru:"Кулон «Клубника»",en:"Strawberry Pendant",he:"תליון תות"},s:{ru:"Воздушная глина · малиновый шнурок, длина регулируется · бусины",en:"Air-dry clay · raspberry cord, adjustable length · beads",he:"חימר מתייבש באוויר · שרוך בצבע פטל, אורך מתכוונן · חרוזים"}},
