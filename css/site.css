@@ -28,7 +28,7 @@ section{position:relative;padding-block:clamp(88px,9vw,140px) clamp(64px,8vw,120
 .hanger:focus-visible .pendant img{filter:drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream)) drop-shadow(0 0 2px var(--ink))}
 /* мышь и палец рамок не оставляют (класс mouse ставит js/site.js) */
 .mouse :focus-visible{outline:none}
-.mouse .hanger:focus-visible .pendant img{filter:drop-shadow(0 14px 10px #4a0a2255)}
+.mouse .hanger:focus-visible .pendant img{filter:none}
 ::selection{background:var(--ink);color:var(--cream)}
 
 /* волнистый край: цвет верхнего блока (--up) стекает на следующий */
@@ -89,7 +89,12 @@ header .logo{line-height:44px}
 .link path:nth-child(3n+2){stroke:#bcb8c6;stroke-width:2.2}
 .link path:nth-child(3n){stroke:#fff;stroke-width:.8}
 .link.front{z-index:2}
-.pendant img{position:relative;z-index:1;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 14px 10px #4a0a2255)}
+.pendant img{position:relative;z-index:1;width:100%;height:auto;pointer-events:none}
+/* тень готовой картинкой (tools/ten.py): живая тень filter сильно тормозит iPhone */
+.pendant::before{content:"";position:absolute;inset:calc(var(--size)*-.2);background:var(--ten) center/100% 100% no-repeat;pointer-events:none}
+.h-klubnika{--ten:url(/img/ten-klubnika.webp)}
+.h-yabloko{--ten:url(/img/ten-yabloko.webp)}
+.h-pomidor{--ten:url(/img/ten-pomidor.webp)}
 .label{position:relative;z-index:2;margin-top:8px;display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:0.9375rem;line-height:1.2}
 .cur{font-style:normal;font-weight:600;font-size:.86em;margin-inline-end:.06em}
 .label b{background:var(--ink);color:var(--cream);font-weight:700;border-radius:99px;padding:7px 14px;rotate:-3deg}

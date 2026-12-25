@@ -107,10 +107,13 @@
   var narrow=innerWidth<=760;
   var flowers=hero.querySelectorAll(".flower");
   var items=[].map.call(hero.querySelectorAll(".hanger"),function(el,i){
-    var p={el:el,flower:flowers[i],img:el.querySelector("img"),a:(narrow?[5,4,6]:[9,-10,8])[i%3]*side,v:0,path:null,runs:[],drag:false,moved:false,x:0,from:0,goal:0};
-    pose(p,p.a);
+    var p={el:el,flower:flowers[i],img:el.querySelector("img"),a:(narrow?[5,4,6]:[9,-10,8])[i%3]*side,v:0,path:null,runs:[],drag:false,moved:false,x:0,from:0,goal:0,len:0};
     return p;
   });
+  /* длины меряем все сразу и до изменений, чтобы браузер не пересчитывал страницу по три раза */
+  function measure(){items.forEach(function(p){p.len=p.el.offsetHeight||450})}
+  measure();addEventListener("resize",measure);
+  items.forEach(function(p){pose(p,p.a)});
   /* конфетти в цветах фрукта: летят от точки x,y внутри первого экрана */
   var COLORS=["#ff2e7e","#ffd23f","#19a85b","#ff4b33","#fff6e3","#7fd4ff"];
   function confetti(box,x,y,n){
@@ -136,7 +139,7 @@
 
   /* Качание. Весь путь до полной остановки считаем заранее и отдаём браузеру готовой анимацией:
      её ведёт видеокарта, поэтому нет ни рывков, ни дрожи, даже когда страница занята. */
-  var STEP=1/60;
+  var STEP=1/30;
   function turn(a){return"rotate("+a.toFixed(4)+"deg)"}
   function pose(p,a){p.el.style.transform=turn(a);p.flower.style.transform=turn(a*-.5)}
   /* где кулон сейчас: угол и скорость */
@@ -150,18 +153,18 @@
   function swing(p,push){
     stop(p);
     /* длинный шнурок качается медленнее: один взмах туда и обратно 2,8–3,8 секунды */
-    var w=2*Math.PI/Math.max(2.8,Math.min(3.8,3.1*Math.sqrt((p.el.offsetHeight||450)/450)));
+    var w=2*Math.PI/Math.max(2.8,Math.min(3.8,3.1*Math.sqrt(p.len/450)));
     var a=p.a,v=p.v,t=0,path=[a],n;
     while(t<14){
-      for(n=0;n<4;n++){
+      for(n=0;n<5;n++){
         var f=push&&t<.6?push*(1-Math.cos(t/.6*2*Math.PI))/.6:0;
-        v+=(f-w*w*a-(1+t*.12)*v)*STEP/4;a+=v*STEP/4;t+=STEP/4;
+        v+=(f-w*w*a-(1+t*.12)*v)*STEP/5;a+=v*STEP/5;t+=STEP/5;
       }
       path.push(a);
       if(t>1&&Math.abs(a)<.05&&Math.abs(v)<.08)break;
     }
     /* последнюю секунду движение плавно сходит на нет */
-    var end=path.length-1,tail=Math.min(60,end);
+    var end=path.length-1,tail=Math.min(30,end);
     for(n=0;n<=tail;n++){var k=n/tail;path[end-tail+n]*=1-k*k*k*(k*(k*6-15)+10)}
     p.path=path;p.a=p.v=0;pose(p,0);
     p.runs=[[p.el,1],[p.flower,-.5]].map(function(x){
@@ -169,6 +172,10 @@
     });
     p.runs[0].onfinish=function(){p.path=null;p.runs=[]};
   }
+  /* первый экран ушёл из виду: кулоны сразу замирают и не мешают прокрутке */
+  new IntersectionObserver(function(e){
+    if(!e[e.length-1].isIntersecting)items.forEach(function(p){if(p.path&&!p.drag){stop(p);p.a=p.v=0;pose(p,0)}});
+  }).observe(hero);
   /* тянем рукой: кулон догоняет палец мягко, а не прыгает за ним; у края натягивается всё туже */
   function soft(a){return 26*Math.tanh(a/26)}
   function pull(p){
@@ -186,7 +193,7 @@
     var el=p.el;
     /* кулон долетел: пружинит и рассыпает конфетти */
     el.addEventListener("animationend",function(e){if(e.target!==el)return;
-      squash(p.img);burst(p,8);
+      squash(p.img);burst(p,6);
       if(p===items[items.length-1]){landed=true;top()}});
     function angle(e){
       var r=hero.getBoundingClientRect(),x=el.offsetLeft+el.offsetWidth/2;
@@ -204,7 +211,7 @@
     function drop(){
       if(!p.drag)return;
       p.drag=false;p.v=Math.max(-60,Math.min(60,p.v));
-      if(p.moved)burst(p,16);
+      if(p.moved)burst(p,12);
       swing(p);
     }
     addEventListener("pointerup",drop);

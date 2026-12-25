@@ -31,7 +31,7 @@ const webpSize=n=>{const b=read(file(`img/${n}.webp`));for(const[id,at,mask]of[[
     for(const l of LANGS)for(const k of ["n","s",...(p.hang?["h"]:[])])if(!p[k]?.[l])bad.push(`${p.img}: нет поля ${k}.${l}`);
     if(p.price&&!/^₪[\d,]+$/.test(p.price))bad.push(`${p.img}: цена «${p.price}», а нужно как "₪99"`);
     if(![0,1,undefined].includes(p.stock))bad.push(`${p.img}: stock может быть 1, 0 или не указан`);
-    for(const f of [...[p.img,...(p.more||[]).map(m=>m.img)].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
+    for(const f of [...[p.img,...(p.more||[]).map(m=>m.img)].flatMap(n=>[n,n+"-480",n+"-800"]),...(p.hang?["cut-"+p.hang,"ten-"+p.hang]:[])])if(!existsSync(file(`img/${f}.webp`)))bad.push(`нет файла img/${f}.webp`);
     if(p.video)for(const x of ["mp4","webp"])if(!existsSync(file(`video/${p.video}.${x}`)))bad.push(`нет файла video/${p.video}.${x}`);
     for(const {img,pos} of [p,...(p.more||[])])if(!css.includes(`.${posClass(pos)}{`))bad.push(`${img}: в css/site.css нет класса .${posClass(pos)}`);
   }
