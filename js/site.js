@@ -59,7 +59,7 @@
     if(badge){var left=document.createElement("small");left.textContent=badge.textContent;cost.append(left)}
     cost.className="cost"+(price.classList.contains("ask")?" ask":"");
     q(".what").textContent=card.dataset.about;q(".dim").textContent=card.dataset.size||"";
-    q(".buy").href=card.href;q(".buy span").textContent=card.dataset.cta;
+    q(".buy").href=card.dataset.buy;q(".buy span").textContent=card.dataset.cta;
     view.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
     document.documentElement.style.setProperty("--bar",innerWidth-document.documentElement.clientWidth+"px");
     view.showModal();view.scrollTop=0;shots.scrollLeft=0;
@@ -80,12 +80,14 @@
     view.addEventListener("close",function(){view.querySelectorAll("video").forEach(function(f){f.pause()});if(history.state&&history.state.view)history.back()});
     view.addEventListener("click",function(e){if(e.target===view||e.target.closest(".x"))view.close()});
     cards.concat([].slice.call(hero.querySelectorAll(".hanger"))).forEach(function(a){
+      /* ссылка на WhatsApp переезжает на кнопку в окне: иначе браузер внутри приложения открывает её вместо окна */
+      a.dataset.buy=a.href;a.removeAttribute("href");a.tabIndex=0;
       a.setAttribute("role","button");a.setAttribute("aria-haspopup","dialog");
       a.addEventListener("click",function(e){
-        if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+        if(e.defaultPrevented)return;
         e.preventDefault();show(a.dataset.item?cards[a.dataset.item]:a);
       });
-      a.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();a.click()}});
+      a.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();a.click()}});
     });
   }
   if(calm)return;
