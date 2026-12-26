@@ -13,7 +13,7 @@
 - Новое фото: `img/имя.webp` плюс уменьшенные `-480` и `-800`; новое значение `pos` требует класса `.pos-X-Y` в css.
 - Кулон на первом экране: поле `hang` у изделия, картинка без фона `img/cut-имя.webp` и класс `.h-имя` в css (место, длина и цвет шнурка, цвет цветка под кулоном).  Тень под кулоном: `python3 tools/ten.py` делает `img/ten-имя.webp`, в css нужна строка `.h-имя{--ten:url(…)}`. Живых теней (`filter`) на первом экране не ставить: они тормозят iPhone.
 - Политика безопасности (CSP) запрещает встроенные скрипты, `style="…"` и чужие домены. Всё нужное хранить в репозитории.
-- Публикация: с 25 дек 2026 сайт переезжает с GitHub Pages на Cloudflare Pages (проект `claythingsjewelry`, загрузка файлов вручную). Push в main НЕ обновляет копию на Cloudflare: после него нужно загрузить файлы в Cloudflare (Workers & Pages, claythingsjewelry, Create deployment). Как это сделать, записано в памяти проекта, hosting.md.
+- Публикация: с 26 дек 2026 сайт живёт на Cloudflare Pages (проект `claythingsjewelry`, загрузка файлов вручную), не на GitHub Pages. Push в main сам сайт НЕ обновляет: после него нужно загрузить файлы в Cloudflare (Workers & Pages, claythingsjewelry, Create deployment). Как это сделать, записано в памяти проекта, hosting.md.
 - `_headers` действует на Cloudflare Pages: там заголовки безопасности. `CNAME` и `.nojekyll` остались от GitHub Pages, в Cloudflare не загружаются.
 - Увеличение фото: `<dialog class="zoom">` поверх окна изделия. Цвет и скругление окна стоят у `.sheet`, а не у прокручиваемого `.view`: иначе Chrome рисует чёрные уголки.
 - Лупа лежит внутри `.pic` (само фото), а не в углу рамки. Обложка: `.slide.cover`, вытянутое фото: `.slide.whole`.
